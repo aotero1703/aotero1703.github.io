@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alexandra Otero Flores · Portafolio</title>
 <meta name="description" content="Economista peruana. Ciencia de datos, evaluación de impacto, igualdad de género y políticas públicas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aotero1703.github.io/">
 <meta property="og:title" content="Alexandra Otero Flores · Portafolio">
-<meta property="og:description" content="Datos y evidencia para políticas públicas más efectivas y equitativas.">
-<meta property="og:image" content="https://aotero1703.github.io/assets/banco.jpg">
+<meta property="og:description" content="Economista. Convierto datos en evidencia para políticas públicas más justas: tableros, plataformas web y pipelines reproducibles.">
+<meta property="og:image" content="https://aotero1703.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aotero1703.github.io/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%236b3fa0'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Georgia' font-weight='700'>AO</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,77 +22,89 @@
 :root{
   --ink:#1d1630; --muted:#5f5873; --line:#e6e1ef; --bg:#fbfaf7; --card:#fff;
   --violet:#6b3fa0; --violet-d:#4a2a72; --violet-l:#f1eaf9; --coral:#e2574c;
-  --radius:16px; --max:1120px;
+  --radius:16px; --max:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
 a{color:inherit}
+button{font-family:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;letter-spacing:-.01em}
 
-.hero-grid{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center}
-.photo{background:#fff;border:1px solid var(--line);border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 24px 48px -28px rgba(74,42,114,.45)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.achievements{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:48px}
-.ach{background:var(--violet-l);border-radius:var(--radius);padding:20px}
-.ach .ico{font-size:24px}
-.ach h4{font-size:16px;margin:8px 0 4px}
-.ach p{font-size:14px;color:var(--muted)}
-@media (max-width:820px){.hero-grid{grid-template-columns:1fr}.photo{width:200px;order:-1}}
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),var(--coral));z-index:50}
+
+nav{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .brand{font-family:Fraunces,serif;font-weight:700;font-size:18px;text-decoration:none;margin-right:auto}
 .brand span{color:var(--violet)}
-.links{display:flex;gap:22px}
-.links a{text-decoration:none;font-size:14px;color:var(--muted);font-weight:500}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;font-size:14px;color:var(--muted);font-weight:500;padding:6px 12px;border-radius:999px;transition:.2s}
 .links a:hover{color:var(--violet)}
+.links a.active{background:var(--violet-l);color:var(--violet-d)}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:none;padding:6px 12px;font:600 12px Inter;cursor:pointer;color:var(--muted)}
 .lang button.on{background:var(--violet);color:#fff}
 
-/* hero */
-.hero{padding:96px 0 72px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-180px;top:-120px;width:560px;height:560px;border-radius:50%;
-  background:radial-gradient(circle,var(--violet-l) 0 38%,transparent 39%),radial-gradient(circle,transparent 0 50%,#efe6f8 51% 58%,transparent 59%),radial-gradient(circle,transparent 0 68%,#f8e1de 69% 74%,transparent 75%);z-index:-1}
+.hero{padding:80px 0 64px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.blob.b1{width:420px;height:420px;background:#e6d8f6;right:-80px;top:-60px}
+.blob.b2{width:300px;height:300px;background:#fbe0dc;right:260px;top:260px;animation-delay:-6s}
+.blob.b3{width:260px;height:260px;background:#dff0ec;left:-80px;top:380px;animation-delay:-12s}
+@keyframes drift{to{transform:translate(-40px,30px) scale(1.12)}}
+.hero-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center}
 .eyebrow{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--violet)}
-.hero h1{font-size:clamp(40px,6vw,68px);margin:14px 0 20px;max-width:760px}
-.hero h1 em{font-style:normal;color:var(--violet)}
-.hero p.lead{font-size:19px;color:var(--muted);max-width:620px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--card)}
+.hero h1{font-size:clamp(40px,5.6vw,66px);margin:14px 0 20px}
+.rot{color:var(--violet);display:inline-block}
+.rot .caret{display:inline-block;width:3px;height:.9em;background:var(--coral);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;color:inherit}
 .btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
-.btn:hover{transform:translateY(-1px)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(74,42,114,.5)}
 .btn svg{width:16px;height:16px}
+.photo-wrap{position:relative}
+.photo{background:#fff;border-radius:50%;overflow:hidden;aspect-ratio:1;box-shadow:0 30px 60px -30px rgba(74,42,114,.55);position:relative;z-index:1;transition:transform .4s}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ring{position:absolute;inset:-14px;border-radius:50%;border:2px dashed #cdb8e8;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;z-index:2;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 24px -14px rgba(29,22,48,.4);animation:bob 5s ease-in-out infinite;white-space:nowrap}
+.badge.k1{left:-30px;top:40px}
+.badge.k2{right:-20px;top:46%;animation-delay:-1.6s}
+.badge.k3{left:10px;bottom:10px;animation-delay:-3.2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-.stat b{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--violet-d)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-3px);border-color:#cdb8e8}
+.stat b{display:block;font-family:Fraunces,serif;font-size:34px;color:var(--violet-d)}
 .stat span{font-size:13px;color:var(--muted)}
 
-section{padding:72px 0}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.sec-head h2{font-size:clamp(30px,4vw,40px)}
-.sec-head p{color:var(--muted);max-width:520px}
+section{padding:80px 0;scroll-margin-top:40px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(30px,4vw,42px)}
+.sec-head p{color:var(--muted);max-width:540px}
 
-/* filters */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.filters button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font:500 13px Inter;cursor:pointer;color:var(--muted)}
+.filters button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;font:500 13px Inter;cursor:pointer;color:var(--muted);transition:.2s}
+.filters button:hover{border-color:var(--violet);color:var(--violet)}
 .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button .n{opacity:.6;margin-left:5px}
 
-/* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
-.card:hover{box-shadow:0 14px 34px -18px rgba(74,42,114,.35);transform:translateY(-2px)}
-.card.feat{grid-column:span 2}
-.thumb{aspect-ratio:16/10;background:var(--violet-l);overflow:hidden;border-bottom:1px solid var(--line)}
-.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.thumb.art{display:flex;align-items:center;justify-content:center;font-size:56px;aspect-ratio:16/7}
-.thumb.a1{background:linear-gradient(135deg,#f1eaf9,#e3d6f3)}
-.thumb.a2{background:linear-gradient(135deg,#fdecea,#f8d7d3)}
-.thumb.a3{background:linear-gradient(135deg,#e8f3f1,#d3e9e5)}
-.thumb.a4{background:linear-gradient(135deg,#fff4dc,#fbe6b5)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s,opacity .7s;cursor:pointer;will-change:transform}
+.card:hover{box-shadow:0 22px 40px -22px rgba(74,42,114,.45)}
+.card.hide{display:none}
+.thumb{aspect-ratio:16/10;background:var(--violet-l);overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s}
+.card:hover .thumb img{transform:scale(1.05)}
+.thumb .peek{position:absolute;right:12px;bottom:12px;background:rgba(29,22,48,.82);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
+.card:hover .peek{opacity:1;transform:none}
+.thumb.art{display:flex;align-items:center;justify-content:center;font-size:58px}
+.a3{background:linear-gradient(135deg,#e8f3f1,#cfe7e2)}
+.a4{background:linear-gradient(135deg,#fff4dc,#fbe3ad)}
+.a1{background:linear-gradient(135deg,#f1eaf9,#e0d1f3)}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .kind{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--coral)}
 .card h3{font-size:22px;margin:6px 0 8px}
@@ -95,58 +114,124 @@ section{padding:72px 0}
 .actions{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap}
 .actions a{font-size:14px;font-weight:600;color:var(--violet);text-decoration:none}
 .actions a:hover{text-decoration:underline}
-.card.hide{display:none}
 
-/* internal */
+#tableros{background:var(--ink);color:#fff}
+#tableros .sec-head p{color:#c9c1da}
+#tableros .filters button{background:transparent;border-color:#3d3454;color:#c9c1da}
+#tableros .filters button:hover{border-color:#fff;color:#fff}
+#tableros .filters button.on{background:#fff;color:var(--ink);border-color:#fff}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.dash{background:#2a2140;border:1px solid #3d3454;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;padding:0;transition:transform .25s,border-color .25s,box-shadow .25s;animation:pop .4s both}
+.dash:hover{transform:translateY(-4px);border-color:#9b7cc6;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.dash .im{aspect-ratio:16/9.25;overflow:hidden;position:relative;background:#fff}
+.dash img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .6s}
+.dash:hover img{transform:scale(1.06)}
+.dash .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(29,22,48,.55);opacity:0;transition:.25s;font-weight:600;font-size:14px}
+.dash:hover .play{opacity:1}
+.dash .play span{background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px}
+.dash .tx{padding:14px 16px 16px}
+.dash .ent{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f0a49d}
+.dash h4{font-size:15px;margin-top:4px;line-height:1.35}
+.dash .per{font-size:12px;color:#a59cb8;margin-top:4px}
+.dnote{margin-top:22px;font-size:14px;color:#a59cb8}
+
 .internal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}
-.int{border:1px dashed #cfc5df;border-radius:var(--radius);padding:20px;background:#fdfcff}
+.int{border:1px dashed #cfc5df;border-radius:var(--radius);padding:20px;background:#fdfcff;transition:border-color .2s,opacity .7s,transform .7s}
+.int:hover{border-style:solid;border-color:var(--violet)}
 .int h4{font-size:16px;margin:6px 0}
 .int p{font-size:14px;color:var(--muted)}
 .lock{font-size:12px;font-weight:600;color:var(--muted)}
+h3.sub{font-size:24px;margin-bottom:8px}
 
-/* experience */
+.achievements{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:56px}
+.ach{background:var(--violet-l);border-radius:var(--radius);padding:22px;transition:transform .25s,background .25s,opacity .7s}
+.ach:hover{transform:translateY(-4px);background:#e9ddf7}
+.ach .ico{font-size:26px;display:inline-block;transition:transform .4s}
+.ach:hover .ico{transform:scale(1.25) rotate(-8deg)}
+.ach h4{font-size:16px;margin:8px 0 4px}
+.ach p{font-size:14px;color:var(--muted)}
+
 .exp{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.timeline{border-left:2px solid var(--line);padding-left:24px}
-.item{position:relative;padding-bottom:24px}
-.item:before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--violet)}
+.timeline{border-left:2px solid var(--line);padding-left:24px;position:relative}
+.tl-fill{position:absolute;left:-2px;top:0;width:2px;background:var(--violet);height:0}
+.item{position:relative;padding:8px 12px;margin:0 0 10px -12px;border-radius:10px;transition:background .2s}
+.item:hover{background:var(--violet-l)}
+.item:before{content:"";position:absolute;left:-19px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--violet);transition:transform .2s}
+.item:hover:before{transform:scale(1.35)}
 .item.past:before{border-color:#c9bfd9}
 .item h4{font-size:16px}
 .item p{font-size:14px;color:var(--muted)}
-.skills{display:grid;gap:12px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
-.skill b{font-size:14px;display:block;margin-bottom:2px}
-.skill span{font-size:14px;color:var(--muted)}
-h3.sub{font-size:22px;margin-bottom:20px}
+.item .tag{display:inline-block;font-size:11px;font-weight:600;color:var(--coral);text-transform:uppercase;letter-spacing:.06em}
 
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.tabs button{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:10px;font:500 13px Inter;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-height:150px}
+.panel .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.panel .chips span{background:var(--violet-l);color:var(--violet-d);padding:6px 12px;border-radius:8px;font-size:14px;font-weight:500;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.panel p{color:var(--muted);font-size:15px}
 .interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .interests span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;background:var(--card)}
 
-/* contact */
-.contact{background:var(--ink);color:#fff;border-radius:24px;padding:56px;text-align:center}
-.contact h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+.contact{background:linear-gradient(135deg,#2a1d45,#1d1630 60%);color:#fff;border-radius:24px;padding:56px;text-align:center}
+.contact h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}
 .contact p{color:#cfc8de;max-width:560px;margin:0 auto}
 .contact .cta{justify-content:center}
 .contact .btn{background:transparent;color:#fff;border-color:#4b4263}
 .contact .btn.primary{background:#fff;color:var(--ink);border-color:#fff}
+.copied{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:80;pointer-events:none}
+.copied.show{opacity:1;transform:translate(-50%,0)}
 footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
 
-@media (max-width:820px){
+.modal{position:fixed;inset:0;z-index:70;background:rgba(15,10,26,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.mbox{background:#fff;border-radius:18px;width:min(1100px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;animation:rise .25s}
+@keyframes rise{from{transform:translateY(20px);opacity:0}}
+.mhead{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mhead h3{font-size:19px}
+.mhead .kind{font-size:11px}
+.mhead a{font-size:14px;font-weight:600;color:var(--violet);text-decoration:none;white-space:nowrap}
+.mclose{border:0;background:var(--violet-l);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;color:var(--violet-d);flex:none}
+.mframe{position:relative;aspect-ratio:16/10;background:#f4f2f7;max-height:78vh}
+.mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mframe .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.mbody{padding:22px;overflow:auto}
+.mbody p{color:var(--muted);margin:16px 0}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+#top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;border:0;background:var(--violet);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 10px 24px -10px rgba(74,42,114,.7)}
+#top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:860px){
   .links{display:none}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .card.feat{grid-column:auto}
   .exp{grid-template-columns:1fr}
   .contact{padding:40px 24px}
-  .hero{padding-top:64px}
+  .hero{padding-top:48px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .photo-wrap{width:230px;order:-1;margin-left:20px}
+  .badge.k1{left:-20px}
+  .mframe{aspect-ratio:3/4}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<div id="progress"></div>
 
 <nav>
   <div class="wrap">
     <a class="brand" href="#">Alexandra <span>Otero</span></a>
     <div class="links">
       <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a href="#tableros" data-es="Tableros" data-en="Dashboards">Tableros</a>
       <a href="#trayectoria" data-es="Trayectoria y logros" data-en="Experience">Trayectoria y logros</a>
       <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
     </div>
@@ -158,61 +243,66 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
 </nav>
 
 <header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap">
    <div class="hero-grid">
     <div>
-    <div class="eyebrow" data-es="Economista · Ciencia de datos · Políticas públicas" data-en="Economist · Data science · Public policy">Economista · Ciencia de datos · Políticas públicas</div>
-    <h1 data-es="Convierto datos en <em>evidencia</em> para políticas públicas más justas." data-en="I turn data into <em>evidence</em> for fairer public policy.">Convierto datos en <em>evidencia</em> para políticas públicas más justas.</h1>
-    <p class="lead" data-es="Soy Alexandra Otero Flores, economista peruana. Trabajo en la intersección entre ciencia de datos, evaluación de impacto, igualdad de género y gestión pública: desde pipelines reproducibles en Stata y R hasta plataformas web y tableros que usan equipos del Estado." data-en="I'm Alexandra Otero Flores, a Peruvian economist working where data science, impact evaluation, gender equality and public management meet: from reproducible Stata and R pipelines to web platforms and dashboards used by government teams.">Soy Alexandra Otero Flores, economista peruana. Trabajo en la intersección entre ciencia de datos, evaluación de impacto, igualdad de género y gestión pública: desde pipelines reproducibles en Stata y R hasta plataformas web y tableros que usan equipos del Estado.</p>
-    <div class="cta">
-      <a class="btn primary" href="#proyectos" data-es="Ver proyectos ↓" data-en="See projects ↓">Ver proyectos ↓</a>
-      <a class="btn" href="https://github.com/aotero1703" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/alexandra-otero-flores-31937214a/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="#trayectoria" data-es="Trayectoria y logros" data-en="Experience &amp; achievements">Trayectoria y logros</a>
-      <a class="btn" href="mailto:oterof.alexandra@pucp.edu.pe">Email</a>
+      <div class="eyebrow" data-es="Economista · Ciencia de datos · Políticas públicas" data-en="Economist · Data science · Public policy">Economista · Ciencia de datos · Políticas públicas</div>
+      <h1><span data-es="Convierto datos en" data-en="I turn data into">Convierto datos en</span><br><span class="rot"><span id="rotw">evidencia</span><span class="caret"></span></span><br><span data-es="para políticas más justas." data-en="for fairer public policy.">para políticas más justas.</span></h1>
+      <p class="lead" data-es="Soy Alexandra Otero Flores, economista peruana. Trabajo en la intersección entre ciencia de datos, evaluación de impacto, igualdad de género y gestión pública: desde pipelines reproducibles en Stata y R hasta plataformas web y tableros que usan equipos del Estado." data-en="I'm Alexandra Otero Flores, a Peruvian economist working where data science, impact evaluation, gender equality and public management meet: from reproducible Stata and R pipelines to web platforms and dashboards used by government teams.">Soy Alexandra Otero Flores, economista peruana. Trabajo en la intersección entre ciencia de datos, evaluación de impacto, igualdad de género y gestión pública: desde pipelines reproducibles en Stata y R hasta plataformas web y tableros que usan equipos del Estado.</p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos" data-es="Ver proyectos ↓" data-en="See projects ↓">Ver proyectos ↓</a>
+        <a class="btn" href="#trayectoria" data-es="Trayectoria y logros" data-en="Experience &amp; achievements">Trayectoria y logros</a>
+        <a class="btn" href="https://github.com/aotero1703" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/alexandra-otero-flores-31937214a/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
+    <div class="photo-wrap" id="photo">
+      <div class="ring"></div>
+      <div class="photo"><img src="assets/foto.jpg" alt="Alexandra Otero Flores"></div>
+      <div class="badge k1">📊 Power BI · R · Stata</div>
+      <div class="badge k2" data-es="💜 Igualdad de género" data-en="💜 Gender equality">💜 Igualdad de género</div>
+      <div class="badge k3">🌍 Gov Analytics Fellow</div>
     </div>
-    <div class="photo"><img src="assets/foto.jpg" alt="Alexandra Otero Flores"></div>
    </div>
     <div class="stats">
-      <div class="stat"><b>3</b><span data-es="plataformas web publicadas" data-en="published web platforms">plataformas web publicadas</span></div>
-      <div class="stat"><b>2</b><span data-es="tableros Power BI públicos" data-en="public Power BI dashboards">tableros Power BI públicos</span></div>
-      <div class="stat"><b>120</b><span data-es="investigaciones en el Banco de Evidencias" data-en="studies in the Evidence Bank">investigaciones en el Banco de Evidencias</span></div>
-      <div class="stat"><b>4</b><span data-es="módulos ENARES 2024 reproducidos" data-en="ENARES 2024 modules reproduced">módulos ENARES 2024 reproducidos</span></div>
+      <div class="stat reveal"><b data-count="12">0</b><span data-es="tableros Power BI rediseñados" data-en="Power BI dashboards redesigned">tableros Power BI rediseñados</span></div>
+      <div class="stat reveal"><b data-count="7">0</b><span data-es="entidades públicas cuyos datos visualicé" data-en="public agencies whose data I visualized">entidades públicas cuyos datos visualicé</span></div>
+      <div class="stat reveal"><b data-count="3">0</b><span data-es="plataformas web publicadas" data-en="published web platforms">plataformas web publicadas</span></div>
+      <div class="stat reveal"><b data-count="4">0</b><span data-es="módulos ENARES 2024 reproducidos" data-en="ENARES 2024 modules reproduced">módulos ENARES 2024 reproducidos</span></div>
     </div>
   </div>
 </header>
 
 <section id="proyectos">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2 data-es="Proyectos" data-en="Projects">Proyectos</h2>
-      <p data-es="Herramientas, tableros y flujos de datos construidos para instituciones públicas, docencia y equipos de campo." data-en="Tools, dashboards and data workflows built for public institutions, teaching and field teams.">Herramientas, tableros y flujos de datos construidos para instituciones públicas, docencia y equipos de campo.</p>
+      <p data-es="Herramientas, plataformas y flujos de datos para instituciones públicas, docencia y equipos de campo. Haz clic en cualquiera para verlo de cerca." data-en="Tools, platforms and data workflows for public institutions, teaching and field teams. Click any of them for a closer look.">Herramientas, plataformas y flujos de datos para instituciones públicas, docencia y equipos de campo. Haz clic en cualquiera para verlo de cerca.</p>
     </div>
 
-    <div class="filters" role="group">
+    <div class="filters reveal" id="pfilters">
       <button class="on" data-f="all" data-es="Todos" data-en="All">Todos</button>
       <button data-f="web" data-es="Plataformas web" data-en="Web platforms">Plataformas web</button>
-      <button data-f="bi" data-es="Tableros" data-en="Dashboards">Tableros</button>
       <button data-f="stats" data-es="Estadística" data-en="Statistics">Estadística</button>
       <button data-f="auto" data-es="Automatización" data-en="Automation">Automatización</button>
     </div>
 
-    <div class="grid">
+    <div class="grid" id="pgrid">
 
-      <article class="card" data-cat="web">
-        <div class="thumb"><img src="assets/banco.jpg" alt="Banco de Evidencias" loading="lazy"></div>
+      <article class="card reveal" data-cat="web" data-site="https://banco-evidencias-mimp.vercel.app/">
+        <div class="thumb"><img src="assets/banco.jpg" alt="Banco de Evidencias" loading="lazy"><span class="peek" data-es="Ver en vivo ↗" data-en="Live preview ↗">Ver en vivo ↗</span></div>
         <div class="body">
           <div class="kind" data-es="Plataforma web · MIMP" data-en="Web platform · MIMP">Plataforma web · MIMP</div>
           <h3 data-es="Banco de Evidencias" data-en="Evidence Bank">Banco de Evidencias</h3>
-          <p data-es="Sitio del Observatorio Nacional que reúne 120 investigaciones, servicios del MIMP, indicadores y fuentes oficiales sobre violencia contra las mujeres, organizados con las categorías de la Ley N.° 30364. Estático, sin servidor ni base de datos." data-en="National Observatory site bringing together 120 studies, MIMP services, indicators and official data sources on violence against women, organized by the categories of Law No. 30364. Static, with no server or database.">Sitio del Observatorio Nacional que reúne 120 investigaciones, servicios del MIMP, indicadores y fuentes oficiales sobre violencia contra las mujeres, organizados con las categorías de la Ley N.° 30364. Estático, sin servidor ni base de datos.</p>
-          <div class="tags"><span>HTML/CSS/JS</span><span>JSON</span><span>Vercel</span><span data-es="Gestión de evidencia" data-en="Evidence management">Gestión de evidencia</span></div>
+          <p data-es="Diseñé y desarrollé el sitio del Observatorio Nacional que organiza investigaciones de distintas instituciones, servicios del MIMP, indicadores y fuentes oficiales sobre violencia contra las mujeres, según las categorías de la Ley N.° 30364." data-en="I designed and built the National Observatory site that organizes research from many institutions, MIMP services, indicators and official data sources on violence against women, following the categories of Law No. 30364.">Diseñé y desarrollé el sitio del Observatorio Nacional que organiza investigaciones de distintas instituciones, servicios del MIMP, indicadores y fuentes oficiales sobre violencia contra las mujeres, según las categorías de la Ley N.° 30364.</p>
+          <div class="tags"><span>HTML/CSS/JS</span><span>JSON</span><span>Vercel</span></div>
           <div class="actions"><a href="https://banco-evidencias-mimp.vercel.app/" target="_blank" rel="noopener" data-es="Ver sitio →" data-en="Visit site →">Ver sitio →</a><a href="https://github.com/aotero1703/mapa-evidencias-mimp" target="_blank" rel="noopener" data-es="Código" data-en="Code">Código</a></div>
         </div>
       </article>
 
-      <article class="card" data-cat="web">
-        <div class="thumb"><img src="assets/dataton.jpg" alt="Datatón Nacional 2026" loading="lazy"></div>
+      <article class="card reveal" data-cat="web" data-site="https://dataton-mimp-2026.vercel.app/">
+        <div class="thumb"><img src="assets/dataton.jpg" alt="Datatón Nacional 2026" loading="lazy"><span class="peek" data-es="Ver en vivo ↗" data-en="Live preview ↗">Ver en vivo ↗</span></div>
         <div class="body">
           <div class="kind" data-es="Plataforma web · MIMP" data-en="Web platform · MIMP">Plataforma web · MIMP</div>
           <h3>Datatón Nacional 2026</h3>
@@ -222,8 +312,8 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
         </div>
       </article>
 
-      <article class="card" data-cat="web bi">
-        <div class="thumb"><img src="assets/territorios.jpg" alt="Territorios Prioritarios" loading="lazy"></div>
+      <article class="card reveal" data-cat="web" data-site="https://territorios-prioritarios-mimp.vercel.app/">
+        <div class="thumb"><img src="assets/territorios.jpg" alt="Territorios Prioritarios" loading="lazy"><span class="peek" data-es="Ver en vivo ↗" data-en="Live preview ↗">Ver en vivo ↗</span></div>
         <div class="body">
           <div class="kind" data-es="Tablero geoespacial" data-en="Geospatial dashboard">Tablero geoespacial</div>
           <h3 data-es="Territorios Prioritarios" data-en="Priority Territories">Territorios Prioritarios</h3>
@@ -233,30 +323,7 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
         </div>
       </article>
 
-
-      <article class="card" data-cat="bi">
-        <div class="thumb"><img src="assets/bi-indicadores.jpg" alt="Tablero Power BI de indicadores de violencia" loading="lazy"></div>
-        <div class="body">
-          <div class="kind">Power BI · R</div>
-          <h3 data-es="Indicadores de violencia contra la mujer" data-en="Violence Against Women Indicators">Indicadores de violencia contra la mujer</h3>
-          <p data-es="Flujo reproducible en R que integra, valida y armoniza registros administrativos de varias instituciones públicas, y los convierte en indicadores estandarizados en un tablero interactivo." data-en="Reproducible R workflow that integrates, validates and harmonizes administrative records from several public institutions into standardized indicators in an interactive dashboard.">Flujo reproducible en R que integra, valida y armoniza registros administrativos de varias instituciones públicas, y los convierte en indicadores estandarizados en un tablero interactivo.</p>
-          <div class="tags"><span>R</span><span>Power BI</span><span data-es="Datos administrativos" data-en="Administrative data">Datos administrativos</span></div>
-          <div class="actions"><a href="https://app.powerbi.com/view?r=eyJrIjoiZTdiNmUwZGItN2QzOS00OTY0LWExYWMtZWE1MzlhMTg1MjFmIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9" target="_blank" rel="noopener" data-es="Ver tablero →" data-en="Open dashboard →">Ver tablero →</a></div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="bi">
-        <div class="thumb"><img src="assets/bi-acoso.jpg" alt="Tablero Power BI del Observatorio de acoso político" loading="lazy"></div>
-        <div class="body">
-          <div class="kind">Power BI · R</div>
-          <h3 data-es="Observatorio de acoso político" data-en="Political Harassment Observatory">Observatorio de acoso político</h3>
-          <p data-es="Flujo analítico de punta a punta en R para estandarizar registros administrativos y monitorear el acoso político contra las mujeres en un tablero interactivo." data-en="End-to-end R workflow that standardizes administrative records to monitor political harassment against women in an interactive dashboard.">Flujo analítico de punta a punta en R para estandarizar registros administrativos y monitorear el acoso político contra las mujeres en un tablero interactivo.</p>
-          <div class="tags"><span>R</span><span>Power BI</span><span data-es="Participación política" data-en="Political participation">Participación política</span></div>
-          <div class="actions"><a href="https://app.powerbi.com/view?r=eyJrIjoiMzk4YjgxZDUtMzA4ZS00MThiLWE3YzEtNmE0ZjdjYjEzZTJjIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9" target="_blank" rel="noopener" data-es="Ver tablero →" data-en="Open dashboard →">Ver tablero →</a></div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="stats">
+      <article class="card reveal" data-cat="stats" data-code="https://github.com/aotero1703/ENARES">
         <div class="thumb art a3">📈</div>
         <div class="body">
           <div class="kind" data-es="Pipeline estadístico" data-en="Statistical pipeline">Pipeline estadístico</div>
@@ -267,7 +334,7 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
         </div>
       </article>
 
-      <article class="card" data-cat="auto">
+      <article class="card reveal" data-cat="auto" data-code="https://github.com/aotero1703/Automated-Student-Grading-System-Google-Apps-Script-">
         <div class="thumb art a4">🎓</div>
         <div class="body">
           <div class="kind" data-es="Automatización · Docencia" data-en="Automation · Teaching">Automatización · Docencia</div>
@@ -278,7 +345,7 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
         </div>
       </article>
 
-      <article class="card" data-cat="auto">
+      <article class="card reveal" data-cat="auto" data-code="https://github.com/aotero1703/zoom-descargar-grabaciones">
         <div class="thumb art a1">🎬</div>
         <div class="body">
           <div class="kind" data-es="Automatización" data-en="Automation">Automatización</div>
@@ -290,33 +357,49 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
       </article>
     </div>
 
-    <h3 class="sub" style="margin-top:56px" data-es="Trabajo interno" data-en="Internal work">Trabajo interno</h3>
-    <p style="color:var(--muted);max-width:640px" data-es="Proyectos en repositorios privados por tratarse de información institucional." data-en="Projects kept in private repositories because they hold institutional information.">Proyectos en repositorios privados por tratarse de información institucional.</p>
+    <div style="margin-top:64px" class="reveal">
+      <h3 class="sub" data-es="Trabajo interno" data-en="Internal work">Trabajo interno</h3>
+      <p style="color:var(--muted);max-width:640px" data-es="Proyectos en repositorios privados por tratarse de información institucional." data-en="Projects kept in private repositories because they hold institutional information.">Proyectos en repositorios privados por tratarse de información institucional.</p>
+    </div>
     <div class="internal">
-      <div class="int"><div class="lock" data-es="🔒 Privado · MIMP" data-en="🔒 Private · MIMP">🔒 Privado · MIMP</div><h4 data-es="Datos y evidencias del Observatorio" data-en="Observatory Data &amp; Evidence">Datos y evidencias del Observatorio</h4><p data-es="Portal con el pulso trimestral de los CEM, la vigencia de los datos de cada entidad, la ruta del caso, publicaciones y un asistente con IA que responde solo con el catálogo y los estudios del Banco." data-en="Portal with quarterly Women's Emergency Center trends, data freshness by agency, the case pathway, publications and an AI assistant grounded only in the catalog and Evidence Bank studies.">Portal con el pulso trimestral de los CEM, la vigencia de los datos de cada entidad, la ruta del caso, publicaciones y un asistente con IA que responde solo con el catálogo y los estudios del Banco.</p></div>
-      <div class="int"><div class="lock" data-es="🔒 Privado · MVCS" data-en="🔒 Private · MVCS">🔒 Privado · MVCS</div><h4 data-es="Seguimiento de campo · Línea Final 2024" data-en="Field Monitoring · 2024 Endline">Seguimiento de campo · Línea Final 2024</h4><p data-es="Tablero diario del levantamiento de información para el PNVR: avance por supervisor y encuestador, estados por hogar y reportes en Excel, alimentado por un cuaderno de limpieza en Colab." data-en="Daily field-survey dashboard for PNVR: progress by supervisor and enumerator, household status and Excel reports, fed by a Colab cleaning notebook.">Tablero diario del levantamiento de información para el PNVR: avance por supervisor y encuestador, estados por hogar y reportes en Excel, alimentado por un cuaderno de limpieza en Colab.</p></div>
-      <div class="int"><div class="lock" data-es="🔒 Privado" data-en="🔒 Private">🔒 Privado</div><h4 data-es="Descargas automatizadas de SurveyCTO" data-en="Automated SurveyCTO Downloads">Descargas automatizadas de SurveyCTO</h4><p data-es="Cuadernos de Python para descargar bases y archivos de SurveyCTO de forma completa o selectiva." data-en="Python notebooks that download SurveyCTO datasets and files, in full or selectively.">Cuadernos de Python para descargar bases y archivos de SurveyCTO de forma completa o selectiva.</p></div>
+      <div class="int reveal"><div class="lock" data-es="🔒 Privado · MIMP" data-en="🔒 Private · MIMP">🔒 Privado · MIMP</div><h4 data-es="Datos y evidencias del Observatorio" data-en="Observatory Data &amp; Evidence">Datos y evidencias del Observatorio</h4><p data-es="Portal con el pulso trimestral de los CEM, la vigencia de los datos de cada entidad, la ruta del caso con los tableros rediseñados, publicaciones y un asistente con IA que responde solo con información del catálogo." data-en="Portal with quarterly Women's Emergency Center trends, data freshness by agency, the case pathway with the redesigned dashboards, publications and an AI assistant grounded only in the catalog.">Portal con el pulso trimestral de los CEM, la vigencia de los datos de cada entidad, la ruta del caso con los tableros rediseñados, publicaciones y un asistente con IA que responde solo con información del catálogo.</p></div>
+      <div class="int reveal"><div class="lock" data-es="🔒 Privado · MVCS" data-en="🔒 Private · MVCS">🔒 Privado · MVCS</div><h4 data-es="Seguimiento de campo · Línea Final 2024" data-en="Field Monitoring · 2024 Endline">Seguimiento de campo · Línea Final 2024</h4><p data-es="Tablero diario del levantamiento de información para el PNVR: avance por supervisor y encuestador, estados por hogar y reportes en Excel, alimentado por un cuaderno de limpieza en Colab." data-en="Daily field-survey dashboard for PNVR: progress by supervisor and enumerator, household status and Excel reports, fed by a Colab cleaning notebook.">Tablero diario del levantamiento de información para el PNVR: avance por supervisor y encuestador, estados por hogar y reportes en Excel, alimentado por un cuaderno de limpieza en Colab.</p></div>
+      <div class="int reveal"><div class="lock" data-es="🔒 Privado" data-en="🔒 Private">🔒 Privado</div><h4 data-es="Descargas automatizadas de SurveyCTO" data-en="Automated SurveyCTO Downloads">Descargas automatizadas de SurveyCTO</h4><p data-es="Cuadernos de Python para descargar bases y archivos de SurveyCTO de forma completa o selectiva." data-en="Python notebooks that download SurveyCTO datasets and files, in full or selectively.">Cuadernos de Python para descargar bases y archivos de SurveyCTO de forma completa o selectiva.</p></div>
     </div>
   </div>
 </section>
 
-<section id="trayectoria" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="tableros">
   <div class="wrap">
-    <div class="sec-head"><h2 data-es="Trayectoria y logros" data-en="Experience &amp; achievements">Trayectoria y logros</h2></div>
-    <div class="achievements">
-      <div class="ach"><div class="ico">🌍</div><h4 data-es="Government Analytics Fellow" data-en="Government Analytics Fellow">Government Analytics Fellow</h4><p data-es="Seleccionada para el programa de Government Analytics del Banco Mundial." data-en="Selected for the World Bank Government Analytics Program.">Seleccionada para el programa de Government Analytics del Banco Mundial.</p></div>
-      <div class="ach"><div class="ico">🏆</div><h4 data-es="Datatón Nacional 2026" data-en="National Datathon 2026">Datatón Nacional 2026</h4><p data-es="Diseñé y publiqué la plataforma del concurso nacional de soluciones con datos del MIMP, con aliados como UNFPA, Ipsos, Q-LAB PUCP y LabStat-INEI." data-en="Designed and launched the platform for MIMP's national data-solutions challenge, with partners including UNFPA, Ipsos, Q-LAB PUCP and LabStat-INEI.">Diseñé y publiqué la plataforma del concurso nacional de soluciones con datos del MIMP, con aliados como UNFPA, Ipsos, Q-LAB PUCP y LabStat-INEI.</p></div>
-      <div class="ach"><div class="ico">📚</div><h4 data-es="120 estudios al alcance de todos" data-en="120 studies made accessible">120 estudios al alcance de todos</h4><p data-es="Construí el Banco de Evidencias del Observatorio Nacional, organizado según la Ley N.° 30364." data-en="Built the National Observatory's Evidence Bank, organized by Law No. 30364.">Construí el Banco de Evidencias del Observatorio Nacional, organizado según la Ley N.° 30364.</p></div>
-      <div class="ach"><div class="ico">📈</div><h4 data-es="Indicadores oficiales reproducibles" data-en="Reproducible official indicators">Indicadores oficiales reproducibles</h4><p data-es="Reproduje en Stata los indicadores oficiales de los 4 módulos de la ENARES 2024." data-en="Reproduced in Stata the official indicators of all 4 ENARES 2024 modules.">Reproduje en Stata los indicadores oficiales de los 4 módulos de la ENARES 2024.</p></div>
-      <div class="ach"><div class="ico">💜</div><h4 data-es="Cofundadora de Women in Economics Peru" data-en="Co-founder, Women in Economics Peru">Cofundadora de Women in Economics Peru</h4><p data-es="Impulso una comunidad para visibilizar y conectar a mujeres economistas en el Perú." data-en="Building a community that connects and gives visibility to women economists in Peru.">Impulso una comunidad para visibilizar y conectar a mujeres economistas en el Perú.</p></div>
-      <div class="ach"><div class="ico">🎓</div><h4 data-es="Docente en la PUCP" data-en="Instructor at PUCP">Docente en la PUCP</h4><p data-es="Enseño econometría aplicada con Stata y automaticé la entrega de notas y retroalimentación a cada estudiante." data-en="Teach applied econometrics with Stata, and automated personalized grade and feedback delivery to every student.">Enseño econometría aplicada con Stata y automaticé la entrega de notas y retroalimentación a cada estudiante.</p></div>
+    <div class="sec-head reveal">
+      <h2 data-es="Tableros Power BI" data-en="Power BI dashboards">Tableros Power BI</h2>
+      <p data-es="Rediseñé los tableros del Observatorio Nacional con datos de siete entidades del Estado. Haz clic en uno para explorarlo en vivo aquí mismo." data-en="I redesigned the National Observatory's dashboards using data from seven government agencies. Click one to explore it live right here.">Rediseñé los tableros del Observatorio Nacional con datos de siete entidades del Estado. Haz clic en uno para explorarlo en vivo aquí mismo.</p>
     </div>
+    <div class="filters" id="dfilters"></div>
+    <div class="dgrid" id="dgrid"></div>
+    <p class="dnote" data-es="Los datos pertenecen a cada entidad; el rediseño, la limpieza y la visualización son míos." data-en="The data belong to each agency; the redesign, cleaning and visualization are mine.">Los datos pertenecen a cada entidad; el rediseño, la limpieza y la visualización son míos.</p>
+  </div>
+</section>
+
+<section id="trayectoria" style="background:#fff;border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2 data-es="Trayectoria y logros" data-en="Experience &amp; achievements">Trayectoria y logros</h2></div>
+    <div class="achievements">
+      <div class="ach reveal"><div class="ico">🌍</div><h4>Government Analytics Fellow</h4><p data-es="Seleccionada para el programa de Government Analytics del Banco Mundial." data-en="Selected for the World Bank Government Analytics Program.">Seleccionada para el programa de Government Analytics del Banco Mundial.</p></div>
+      <div class="ach reveal"><div class="ico">📊</div><h4 data-es="12 tableros rediseñados" data-en="12 dashboards redesigned">12 tableros rediseñados</h4><p data-es="Rediseñé los tableros del Observatorio con datos de INEI, MININTER, Poder Judicial, Ministerio Público, MINSA, MINJUSDH y MIMP." data-en="Redesigned the Observatory's dashboards with data from INEI, MININTER, the Judiciary, the Public Prosecutor's Office, MINSA, MINJUSDH and MIMP.">Rediseñé los tableros del Observatorio con datos de INEI, MININTER, Poder Judicial, Ministerio Público, MINSA, MINJUSDH y MIMP.</p></div>
+      <div class="ach reveal"><div class="ico">🏆</div><h4 data-es="Datatón Nacional 2026" data-en="National Datathon 2026">Datatón Nacional 2026</h4><p data-es="Diseñé y publiqué la plataforma del concurso nacional de soluciones con datos del MIMP, con aliados como UNFPA, Ipsos, Q-LAB PUCP y LabStat-INEI." data-en="Designed and launched the platform for MIMP's national data-solutions challenge, with partners including UNFPA, Ipsos, Q-LAB PUCP and LabStat-INEI.">Diseñé y publiqué la plataforma del concurso nacional de soluciones con datos del MIMP, con aliados como UNFPA, Ipsos, Q-LAB PUCP y LabStat-INEI.</p></div>
+      <div class="ach reveal"><div class="ico">📈</div><h4 data-es="Indicadores oficiales reproducibles" data-en="Reproducible official indicators">Indicadores oficiales reproducibles</h4><p data-es="Reproduje en Stata los indicadores oficiales de los 4 módulos de la ENARES 2024." data-en="Reproduced in Stata the official indicators of all 4 ENARES 2024 modules.">Reproduje en Stata los indicadores oficiales de los 4 módulos de la ENARES 2024.</p></div>
+      <div class="ach reveal"><div class="ico">💜</div><h4 data-es="Cofundadora de Women in Economics Peru" data-en="Co-founder, Women in Economics Peru">Cofundadora de Women in Economics Peru</h4><p data-es="Impulso una comunidad para visibilizar y conectar a mujeres economistas en el Perú." data-en="Building a community that connects and gives visibility to women economists in Peru.">Impulso una comunidad para visibilizar y conectar a mujeres economistas en el Perú.</p></div>
+      <div class="ach reveal"><div class="ico">🎓</div><h4 data-es="Docente en la PUCP" data-en="Instructor at PUCP">Docente en la PUCP</h4><p data-es="Enseño econometría aplicada con Stata y automaticé la entrega de notas y retroalimentación a cada estudiante." data-en="Teach applied econometrics with Stata, and automated personalized grade and feedback delivery to every student.">Enseño econometría aplicada con Stata y automaticé la entrega de notas y retroalimentación a cada estudiante.</p></div>
+    </div>
+
     <div class="exp">
-      <div>
-        <div class="timeline">
-          <div class="item"><h4 data-es="Especialista Estadística" data-en="Statistical Specialist">Especialista Estadística</h4><p data-es="Observatorio Nacional de la Violencia · Ministerio de la Mujer y Poblaciones Vulnerables (MIMP)" data-en="National Observatory on Violence · Ministry of Women and Vulnerable Populations (MIMP)">Observatorio Nacional de la Violencia · Ministerio de la Mujer y Poblaciones Vulnerables (MIMP)</p></div>
-          <div class="item"><h4>Government Analytics Fellow</h4><p data-es="Programa de Government Analytics del Banco Mundial" data-en="World Bank Government Analytics Program">Programa de Government Analytics del Banco Mundial</p></div>
-          <div class="item"><h4 data-es="Docente de Econometría (Stata)" data-en="Econometrics Instructor (Stata)">Docente de Econometría (Stata)</h4><p>Pontificia Universidad Católica del Perú (PUCP)</p></div>
+      <div class="reveal">
+        <h3 class="sub" style="margin-bottom:20px" data-es="Experiencia" data-en="Experience">Experiencia</h3>
+        <div class="timeline" id="timeline"><div class="tl-fill" id="tlfill"></div>
+          <div class="item"><span class="tag" data-es="Actual" data-en="Current">Actual</span><h4 data-es="Especialista Estadística" data-en="Statistical Specialist">Especialista Estadística</h4><p data-es="Observatorio Nacional de la Violencia · Ministerio de la Mujer y Poblaciones Vulnerables (MIMP)" data-en="National Observatory on Violence · Ministry of Women and Vulnerable Populations (MIMP)">Observatorio Nacional de la Violencia · Ministerio de la Mujer y Poblaciones Vulnerables (MIMP)</p></div>
+          <div class="item"><span class="tag" data-es="Actual" data-en="Current">Actual</span><h4>Government Analytics Fellow</h4><p data-es="Programa de Government Analytics del Banco Mundial" data-en="World Bank Government Analytics Program">Programa de Government Analytics del Banco Mundial</p></div>
+          <div class="item"><span class="tag" data-es="Actual" data-en="Current">Actual</span><h4 data-es="Docente de Econometría (Stata)" data-en="Econometrics Instructor (Stata)">Docente de Econometría (Stata)</h4><p>Pontificia Universidad Católica del Perú (PUCP)</p></div>
           <div class="item"><h4 data-es="Cofundadora" data-en="Co-founder">Cofundadora</h4><p>Women in Economics Peru</p></div>
           <div class="item"><h4 data-es="Voluntaria del equipo de contenidos" data-en="Content Team Volunteer">Voluntaria del equipo de contenidos</h4><p>Hacedoras</p></div>
           <div class="item past"><h4 data-es="Especialista en Procesamiento de Datos e Información" data-en="Data Processing &amp; Information Specialist">Especialista en Procesamiento de Datos e Información</h4><p data-es="Registro Nacional de Identificación y Estado Civil (RENIEC)" data-en="National Registry of Identification and Civil Status (RENIEC)">Registro Nacional de Identificación y Estado Civil (RENIEC)</p></div>
@@ -324,17 +407,10 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
           <div class="item past"><h4 data-es="Experiencia previa" data-en="Previous experience">Experiencia previa</h4><p data-es="Ministerio de Vivienda, Construcción y Saneamiento (MVCS)" data-en="Ministry of Housing, Construction and Sanitation (MVCS)">Ministerio de Vivienda, Construcción y Saneamiento (MVCS)</p></div>
         </div>
       </div>
-      <div>
+      <div class="reveal">
         <h3 class="sub" data-es="Herramientas y métodos" data-en="Tools &amp; methods">Herramientas y métodos</h3>
-        <div class="skills">
-          <div class="skill"><b data-es="Programación estadística" data-en="Statistical programming">Programación estadística</b><span>Stata · R · Python</span></div>
-          <div class="skill"><b data-es="Evaluación de impacto" data-en="Impact evaluation">Evaluación de impacto</b><span data-es="Métodos experimentales y cuasiexperimentales" data-en="Experimental &amp; quasi-experimental methods">Métodos experimentales y cuasiexperimentales</span></div>
-          <div class="skill"><b data-es="Encuestas y recolección de datos" data-en="Surveys &amp; data collection">Encuestas y recolección de datos</b><span>SurveyCTO · XLSForm</span></div>
-          <div class="skill"><b data-es="Visualización" data-en="Visualization">Visualización</b><span>Power BI · D3.js</span></div>
-          <div class="skill"><b data-es="Gestión de datos y automatización" data-en="Data management &amp; automation">Gestión de datos y automatización</b><span>Excel · pandas · Google Apps Script · PowerShell</span></div>
-          <div class="skill"><b data-es="Análisis geoespacial" data-en="Geospatial analysis">Análisis geoespacial</b><span>ArcGIS · REDATAM</span></div>
-          <div class="skill"><b data-es="Web y despliegue" data-en="Web &amp; deployment">Web y despliegue</b><span>HTML · CSS · JavaScript · Vercel · LaTeX</span></div>
-        </div>
+        <div class="tabs" id="stabs"></div>
+        <div class="panel" id="spanel"></div>
         <div class="interests">
           <span data-es="Prevención de la violencia de género" data-en="Gender-based violence prevention">Prevención de la violencia de género</span>
           <span data-es="Economía del desarrollo" data-en="Development economics">Economía del desarrollo</span>
@@ -349,11 +425,11 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
 
 <section id="contacto">
   <div class="wrap">
-    <div class="contact">
+    <div class="contact reveal">
       <h2 data-es="Conversemos" data-en="Let's connect">Conversemos</h2>
       <p data-es="Siempre me alegra conectar con personas que investigan, trabajan o estudian economía del desarrollo, igualdad de género, evaluación de impacto y datos para políticas públicas." data-en="I'm always glad to connect with researchers, practitioners and students in development economics, gender equality, impact evaluation and data for public policy.">Siempre me alegra conectar con personas que investigan, trabajan o estudian economía del desarrollo, igualdad de género, evaluación de impacto y datos para políticas públicas.</p>
       <div class="cta">
-        <a class="btn primary" href="mailto:oterof.alexandra@pucp.edu.pe">oterof.alexandra@pucp.edu.pe</a>
+        <button class="btn primary" id="copymail">✉️ oterof.alexandra@pucp.edu.pe</button>
         <a class="btn" href="https://www.linkedin.com/in/alexandra-otero-flores-31937214a/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://x.com/femrespondona" target="_blank" rel="noopener">X</a>
         <a class="btn" href="https://github.com/aotero1703" target="_blank" rel="noopener">GitHub</a>
@@ -364,27 +440,140 @@ footer{padding:32px 0 48px;text-align:center;font-size:13px;color:var(--muted)}
 
 <footer data-es="Mejores datos. Evidencia más sólida. Políticas públicas más equitativas. 💜" data-en="Better data. Stronger evidence. More equitable public policies. 💜">Mejores datos. Evidencia más sólida. Políticas públicas más equitativas. 💜</footer>
 
-<script>
-(function(){
-  var nodes=document.querySelectorAll('[data-es]');
-  function setLang(l){
-    nodes.forEach(function(n){var v=n.getAttribute('data-'+l); if(v!==null) n.innerHTML=v;});
-    document.documentElement.lang=l;
-    document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});
-    try{localStorage.setItem('lang',l)}catch(e){}
-  }
-  var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
-  var q=new URLSearchParams(location.search).get('lang');
-  var lang=q||saved||((navigator.language||'es').slice(0,2)==='es'?'es':'en');
-  if(lang!=='es') setLang(lang);
-  document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <div class="mhead"><div style="flex:1"><div class="kind" id="mkind"></div><h3 id="mtitle"></h3></div><a id="mopen" target="_blank" rel="noopener"></a><button class="mclose" id="mclose" aria-label="Cerrar">×</button></div>
+    <div id="mcontent"></div>
+  </div>
+</div>
+<div class="copied" id="toast"></div>
+<button id="top" aria-label="Arriba">↑</button>
 
-  var fb=document.querySelectorAll('.filters button'), cards=document.querySelectorAll('.card');
-  fb.forEach(function(b){b.onclick=function(){
-    fb.forEach(function(x){x.classList.toggle('on',x===b)});
-    var f=b.dataset.f;
-    cards.forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.cat.split(' ').indexOf(f)<0)});
-  }});
+<script>
+const DASH=[{"img": "indicadores", "es": "Indicadores principales del Observatorio", "en": "Observatory key indicators", "ent": "Observatorio", "per": "", "u": "https://app.powerbi.com/view?r=eyJrIjoiZTdiNmUwZGItN2QzOS00OTY0LWExYWMtZWE1MzlhMTg1MjFmIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}, {"img": "cemf", "es": "Casos atendidos por los CEMF", "en": "Cases handled by Women's Emergency Centers", "ent": "MIMP", "per": "Histórico y año en curso", "u": "https://app.powerbi.com/view?r=eyJrIjoiOWRhZWRkYjYtNjdiZC00YWVkLWEyNTgtYjczZDQ4M2NkNTU2IiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}, {"img": "mininter-violencia", "es": "Denuncias por violencia familiar", "en": "Family violence complaints", "ent": "MININTER", "per": "2018-2026 T1", "u": "https://app.powerbi.com/view?r=eyJrIjoiOGU3MDkwMTktYjI5NS00M2Y0LWExYWYtN2M0YjFiMWNkZWVkIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9&pageName=9cb5ad8151bb2073067e"}, {"img": "mininter-desaparecidas", "es": "Personas desaparecidas", "en": "Missing persons", "ent": "MININTER", "per": "2019-2026", "u": "https://app.powerbi.com/view?r=eyJrIjoiOGUwZGZmM2QtNjBlOC00NDM4LWIzZDctMDNhNzNmYjlmYjg0IiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}, {"img": "minjusdh", "es": "Patrocinios de la Defensa Pública", "en": "Public Defense legal aid", "ent": "MINJUSDH", "per": "2020-jun. 2026", "u": "https://app.powerbi.com/view?r=eyJrIjoiZmUyMDU5YmQtZTE4Ni00ZjQ4LWFiYmUtYjhmMjIzZTUyOTM1IiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}, {"img": "minsa", "es": "Niñas madres y kits de emergencia", "en": "Child mothers & emergency kits", "ent": "MINSA", "per": "2018-jun. 2026", "u": "https://app.powerbi.com/view?r=eyJrIjoiYTA0ZjBiMWQtZTliMC00ZmI5LWEwZjQtMTJkMmVjZmYxNTczIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}, {"img": "pj", "es": "Expedientes judiciales", "en": "Court cases", "ent": "Poder Judicial", "per": "2018-2026", "u": "https://app.powerbi.com/view?r=eyJrIjoiY2EyYzZkODMtNTg3OS00NTQzLTkyZGMtYzM2NzMzOWIwZjkyIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}, {"img": "mp", "es": "Trata, violencia sexual y desapariciones", "en": "Trafficking, sexual violence & disappearances", "ent": "Ministerio Público", "per": "ene. 2025-set. 2026 (preliminar)", "u": "https://app.powerbi.com/view?r=eyJrIjoiZmNmNzVmYzYtODI2NC00NDQzLThmYzItNWUzMjQyMjM0ODliIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9&pageName=f1100000000000000001"}, {"img": "endes", "es": "Violencia de pareja (ENDES)", "en": "Intimate partner violence (DHS)", "ent": "INEI", "per": "2009-2025", "u": "https://app.powerbi.com/view?r=eyJrIjoiMjEwMWViMDEtNDJhMC00MjkzLWE4NDYtZGNlODZlY2EwNGVkIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9&pageName=81571f2148fa46191a01"}, {"img": "enares", "es": "Tolerancia social (ENARES)", "en": "Social tolerance (ENARES)", "ent": "INEI", "per": "2013-2024", "u": "https://app.powerbi.com/view?r=eyJrIjoiNjM4YzNiZGMtZjJhOS00MjZkLThmOGYtMTk1ODgxMWI1Yzk5IiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}, {"img": "acoso-politico", "es": "Acoso político contra la mujer", "en": "Political harassment against women", "ent": "Observatorio", "per": "", "u": "https://app.powerbi.com/view?r=eyJrIjoiMzk4YjgxZDUtMzA4ZS00MThiLWE3YzEtNmE0ZjdjYjEzZTJjIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}, {"img": "acoso-virtual", "es": "Test de acoso virtual", "en": "Online harassment test", "ent": "Observatorio", "per": "2018-2024", "u": "https://app.powerbi.com/view?r=eyJrIjoiYTMwOTEwMjItZWM3NC00NjI1LWFkNjgtYmRjOWUwMjY1N2ZiIiwidCI6IjY4MTljNDYzLTVkZWItNDA3MC1hY2I2LTlmZGQzY2FhZTk4NCJ9"}];
+const SKILLS=[
+ {es:'Programación',en:'Programming',items:['Stata','R','Python','pandas','LaTeX'],des:'Pipelines reproducibles de limpieza, validación e indicadores.',den:'Reproducible pipelines for cleaning, validation and indicators.'},
+ {es:'Evaluación de impacto',en:'Impact evaluation',items:['Métodos experimentales','Métodos cuasiexperimentales','Inferencia causal','Encuestas de hogares'],ien:['Experimental methods','Quasi-experimental methods','Causal inference','Household surveys'],des:'Métodos rigurosos aplicados a preguntas de política pública.',den:'Rigorous methods applied to public policy questions.'},
+ {es:'Encuestas',en:'Surveys',items:['SurveyCTO','XLSForm','Monitoreo de campo','Control de calidad'],ien:['SurveyCTO','XLSForm','Field monitoring','Quality control'],des:'Programación de cuestionarios, recolección y seguimiento diario del campo.',den:'Questionnaire programming, data collection and daily field monitoring.'},
+ {es:'Visualización',en:'Visualization',items:['Power BI','D3.js','Diseño de tableros'],ien:['Power BI','D3.js','Dashboard design'],des:'Tableros claros para que los datos se usen en decisiones.',den:'Clear dashboards so data gets used in decisions.'},
+ {es:'Web y automatización',en:'Web & automation',items:['HTML','CSS','JavaScript','Vercel','Google Apps Script','PowerShell'],des:'Plataformas y herramientas que ahorran trabajo repetitivo.',den:'Platforms and tools that save repetitive work.'},
+ {es:'Geoespacial',en:'Geospatial',items:['ArcGIS','REDATAM','Mapas coropléticos'],ien:['ArcGIS','REDATAM','Choropleth maps'],des:'Análisis territorial para priorizar intervenciones.',den:'Territorial analysis to prioritize interventions.'}
+];
+(function(){
+  let lang='es';
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T=(es,en)=>lang==='es'?es:en;
+
+  function setLang(l){
+    lang=l;
+    $$('[data-es]').forEach(n=>{const v=n.getAttribute('data-'+l); if(v!==null) n.innerHTML=v;});
+    document.documentElement.lang=l;
+    $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+    try{localStorage.setItem('lang',l)}catch(e){}
+    renderDash(); renderSkills(); restartRot();
+  }
+
+  const WORDS={es:['evidencia','tableros','decisiones','datos abiertos'],en:['evidence','dashboards','decisions','open data']};
+  let rt=null;
+  function restartRot(){
+    clearTimeout(rt); const el=$('#rotw'); let wi=0, ci=WORDS[lang][0].length, del=false;
+    el.textContent=WORDS[lang][0]; if(reduce) return;
+    function tick(){
+      const w=WORDS[lang][wi];
+      if(!del){ if(ci<w.length){ci++; el.textContent=w.slice(0,ci); rt=setTimeout(tick,80);} else {del=true; rt=setTimeout(tick,1800);} }
+      else { if(ci>0){ci--; el.textContent=w.slice(0,ci); rt=setTimeout(tick,40);} else {del=false; wi=(wi+1)%WORDS[lang].length; rt=setTimeout(tick,250);} }
+    }
+    rt=setTimeout(tick,1800);
+  }
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+    const b=e.target.querySelector('[data-count]'); if(b) count(b);}}),{threshold:.12});
+  function count(b){ const n=+b.dataset.count; if(reduce){b.textContent=n;return;} let t0=null;
+    const step=t=>{t0=t0||t; const p=Math.min((t-t0)/1200,1); b.textContent=Math.round(n*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step);}; requestAnimationFrame(step); }
+
+  $$('#pfilters button').forEach(b=>b.onclick=()=>{
+    $$('#pfilters button').forEach(x=>x.classList.toggle('on',x===b));
+    $$('#pgrid .card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f));
+  });
+
+  if(!reduce && matchMedia('(hover:hover)').matches){
+    $$('#pgrid .card').forEach(c=>{
+      c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        c.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`;});
+      c.addEventListener('mouseleave',()=>c.style.transform='');
+    });
+    const ph=$('#photo .photo');
+    $('#photo').addEventListener('mousemove',e=>{const r=ph.getBoundingClientRect();ph.style.transform=`rotate(${((e.clientX-r.left)/r.width-.5)*8}deg) scale(1.03)`});
+    $('#photo').addEventListener('mouseleave',()=>ph.style.transform='');
+  }
+
+  const modal=$('#modal'), mc=$('#mcontent');
+  function openModal({kind,title,href,hrefLabel,html}){
+    $('#mkind').textContent=kind; $('#mtitle').textContent=title;
+    const a=$('#mopen'); if(href){a.href=href;a.textContent=hrefLabel;a.style.display='';} else a.style.display='none';
+    mc.innerHTML=html; modal.classList.add('open'); document.body.style.overflow='hidden';
+  }
+  function closeModal(){ modal.classList.remove('open'); mc.innerHTML=''; document.body.style.overflow=''; }
+  $('#mclose').onclick=closeModal; modal.onclick=e=>{if(e.target===modal) closeModal();};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal();});
+  const frame=u=>`<div class="mframe"><div class="loading">${T('Cargando…','Loading…')}</div><iframe src="${u}" allowfullscreen title="preview"></iframe></div>`;
+
+  $$('#pgrid .card').forEach(c=>c.addEventListener('click',e=>{
+    if(e.target.closest('a')) return;
+    const site=c.dataset.site, code=c.dataset.code;
+    const title=c.querySelector('h3').textContent, kind=c.querySelector('.kind').textContent;
+    if(site){ openModal({kind,title,href:site,hrefLabel:T('Abrir en otra pestaña ↗','Open in new tab ↗'),html:frame(site)}); }
+    else {
+      const th=c.querySelector('.thumb'), p=c.querySelector('p').textContent, tags=[...c.querySelectorAll('.tags span')].map(s=>`<span>${s.textContent}</span>`).join('');
+      openModal({kind,title,href:code,hrefLabel:T('Ver código en GitHub ↗','View code on GitHub ↗'),html:`<div class="mbody"><div class="${th.className}" style="border-radius:12px;aspect-ratio:16/6;border:0">${th.textContent}</div><p>${p}</p><div class="tags">${tags}</div></div>`});
+    }
+  }));
+
+  let dsel='all';
+  function renderDash(){
+    const ents=[...new Set(DASH.map(d=>d.ent))];
+    $('#dfilters').innerHTML=`<button data-e="all" class="${dsel==='all'?'on':''}">${T('Todos','All')}<span class="n">${DASH.length}</span></button>`+
+      ents.map(e=>`<button data-e="${e}" class="${dsel===e?'on':''}">${e}<span class="n">${DASH.filter(d=>d.ent===e).length}</span></button>`).join('');
+    $$('#dfilters button').forEach(b=>b.onclick=()=>{dsel=b.dataset.e; renderDash();});
+    $('#dgrid').innerHTML=DASH.map((d,i)=>[d,i]).filter(([d])=>dsel==='all'||d.ent===dsel).map(([d,i],k)=>
+      `<button class="dash" style="animation-delay:${k*40}ms" data-i="${i}"><div class="im"><img src="assets/tableros/${d.img}.jpg" alt="" loading="lazy"><div class="play"><span>▶ ${T('Explorar en vivo','Explore live')}</span></div></div><div class="tx"><div class="ent">${d.ent}</div><h4>${T(d.es,d.en)}</h4>${d.per?`<div class="per">${d.per}</div>`:''}</div></button>`).join('');
+    $$('#dgrid .dash').forEach(b=>b.onclick=()=>{const d=DASH[b.dataset.i];
+      openModal({kind:'Power BI · '+d.ent,title:T(d.es,d.en),href:d.u,hrefLabel:T('Abrir en Power BI ↗','Open in Power BI ↗'),html:frame(d.u)});});
+  }
+
+  let si=0;
+  function renderSkills(){
+    $('#stabs').innerHTML=SKILLS.map((s,i)=>`<button class="${i===si?'on':''}" data-i="${i}">${T(s.es,s.en)}</button>`).join('');
+    $$('#stabs button').forEach(b=>b.onclick=()=>{si=+b.dataset.i;renderSkills();});
+    const s=SKILLS[si], it=(lang==='en'&&s.ien)?s.ien:s.items;
+    $('#spanel').innerHTML=`<p>${T(s.des,s.den)}</p><div class="chips">${it.map((x,k)=>`<span style="animation-delay:${k*60}ms">${x}</span>`).join('')}</div>`;
+  }
+
+  $('#copymail').onclick=()=>{
+    const m='oterof.alexandra@pucp.edu.pe', t=$('#toast');
+    const done=()=>{t.textContent=T('Correo copiado ✓','Email copied ✓');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);};
+    if(navigator.clipboard) navigator.clipboard.writeText(m).then(done,()=>location.href='mailto:'+m); else location.href='mailto:'+m;
+  };
+
+  const secs=['proyectos','tableros','trayectoria','contacto'].map(id=>document.getElementById(id));
+  function onScroll(){
+    const h=document.documentElement, y=h.scrollTop;
+    $('#progress').style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';
+    $('#top').classList.toggle('show',y>800);
+    let cur=null; secs.forEach(s=>{if(s.getBoundingClientRect().top<160) cur=s.id;});
+    $$('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+    const tl=$('#timeline').getBoundingClientRect(), vis=Math.min(Math.max((innerHeight*.7-tl.top)/tl.height,0),1);
+    $('#tlfill').style.height=(vis*100)+'%';
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+  let saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+  const q=new URLSearchParams(location.search).get('lang');
+  const start=q||saved||((navigator.language||'es').slice(0,2)==='es'?'es':'en');
+  $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+  setLang(start); $$('.reveal').forEach(el=>io.observe(el)); onScroll();
 })();
 </script>
 </body>

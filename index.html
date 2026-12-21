@@ -108,6 +108,10 @@ nav .ao{font-family:Archivo;font-weight:900;color:#fff;background:var(--violet);
 .job:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 20px 36px -22px rgba(69,36,110,.55)}
 .job .logo{flex:none;width:58px;height:58px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Archivo;font-weight:900;font-size:15px;letter-spacing:-.02em;transition:transform .3s}
 .job:hover .logo{transform:rotate(-6deg) scale(1.05)}
+.job .logo.img{background:#fff;border:1px solid var(--line);width:120px;padding:6px 8px}
+.job .logo.img img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.job:hover .logo.img{transform:scale(1.04)}
+
 .job .jt{flex:1;min-width:0}
 .job h4{font-family:Archivo;font-weight:800;font-size:17px;line-height:1.2;letter-spacing:-.01em}
 .job p{font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:2px}
@@ -265,6 +269,9 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
 .reveal.in{opacity:1;transform:none}
 .sel.reveal{opacity:1;transform:none}
 
+.job.sm .logo,.job.sm .logo.img{width:100%;height:56px;font-size:16px;letter-spacing:.02em}
+.job .logo.img{width:150px}
+.job.sm .logo.img{width:100%}
 @media (max-width:960px){
   .hero-top{grid-template-columns:1fr}
   .code{transform:none;margin-top:6px}
@@ -330,7 +337,7 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
     <div class="about-grid">
       <div>
         <h2 class="h reveal" data-es="Sobre mí" data-en="About me">Sobre mí</h2>
-        <p class="lead reveal" data-es="Soy licenciada en Economía por la PUCP. Actualmente soy &lt;b&gt;Especialista Estadística del Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar&lt;/b&gt; (MIMP) y docente a tiempo parcial del Laboratorio de Econometría: Stata en el Departamento de Economía de la PUCP. Me apasiona convertir datos en evidencia para políticas públicas más efectivas y equitativas: desde análisis reproducibles en R, Stata y Python hasta plataformas web y dashboards escalables que responden a necesidades concretas del sector público." data-en="I hold a bachelor's degree in Economics from PUCP. I am currently a &lt;b&gt;Statistical Specialist at Peru's National Observatory on Violence against Women and Family Members&lt;/b&gt; (Ministry of Women and Vulnerable Populations) and a part-time lecturer for the Econometrics Lab: Stata in the PUCP Department of Economics. I'm passionate about turning data into evidence for more effective and equitable public policy, from reproducible analysis in R, Stata and Python to web platforms and scalable dashboards built to meet specific needs in the public sector.">Soy licenciada en Economía por la PUCP. Actualmente soy <b>Especialista Estadística del Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar</b> (MIMP) y docente a tiempo parcial del Laboratorio de Econometría: Stata en el Departamento de Economía de la PUCP. Me apasiona convertir datos en evidencia para políticas públicas más efectivas y equitativas: desde análisis reproducibles en R, Stata y Python hasta plataformas web y dashboards escalables que responden a necesidades concretas del sector público.</p>
+        <p class="lead reveal" data-es="Soy licenciada en Economía por la Pontificia Universidad Católica del Perú (PUCP). Actualmente soy &lt;b&gt;Especialista Estadística del Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar&lt;/b&gt; (MIMP) y docente a tiempo parcial del Laboratorio de Econometría: Stata en el Departamento de Economía de la PUCP. Recientemente concluí, como becaria, el programa de Government Analytics del Banco Mundial. Me apasiona convertir datos en evidencia para políticas públicas más efectivas y equitativas: desde análisis reproducibles en R, Stata y Python hasta plataformas web y dashboards escalables que responden a necesidades concretas del sector público." data-en="I hold a bachelor's degree in Economics from the Pontifical Catholic University of Peru (PUCP). I am currently a &lt;b&gt;Statistical Specialist at Peru's National Observatory on Violence against Women and Family Members&lt;/b&gt; (Ministry of Women and Vulnerable Populations) and a part-time lecturer for the Econometrics Lab: Stata in the PUCP Department of Economics. I recently completed the World Bank's Government Analytics Program as a fellow. I'm passionate about turning data into evidence for more effective and equitable public policy, from reproducible analysis in R, Stata and Python to web platforms and scalable dashboards built to meet specific needs in the public sector.">Soy licenciada en Economía por la Pontificia Universidad Católica del Perú (PUCP). Actualmente soy <b>Especialista Estadística del Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar</b> (MIMP) y docente a tiempo parcial del Laboratorio de Econometría: Stata en el Departamento de Economía de la PUCP. Recientemente concluí, como becaria, el programa de Government Analytics del Banco Mundial. Me apasiona convertir datos en evidencia para políticas públicas más efectivas y equitativas: desde análisis reproducibles en R, Stata y Python hasta plataformas web y dashboards escalables que responden a necesidades concretas del sector público.</p>
         <div class="cut reveal">
           <div class="blob"></div>
           <img src="assets/foto-recorte.png" alt="Alexandra Otero Flores">
@@ -341,16 +348,16 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
       </div>
       <div class="exp reveal">
         <div class="exp-lbl" data-es="Hoy" data-en="Now">Hoy</div>
-        <div class="job"><div class="logo" style="--c:#6b3fa0">MIMP</div><div class="jt"><h4 data-es="Especialista Estadística" data-en="Statistical Specialist">Especialista Estadística</h4><p data-es="Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar" data-en="National Observatory on Violence against Women and Family Members">Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar</p></div><span class="badge-now" data-es="Actual" data-en="Current">Actual</span></div>
-        <div class="job"><div class="logo" style="--c:#0b3d6e">PUCP</div><div class="jt"><h4 data-es="Docente a tiempo parcial" data-en="Part-time Lecturer">Docente a tiempo parcial</h4><p data-es="Laboratorio de Econometría: Stata · Departamento de Economía, PUCP" data-en="Econometrics Lab: Stata · Department of Economics, PUCP">Laboratorio de Econometría: Stata · Departamento de Economía, PUCP</p></div><span class="badge-now" data-es="Actual" data-en="Current">Actual</span></div>
+        <div class="job"><div class="logo img"><img src="assets/logos/mimp.png" alt="MIMP"></div><div class="jt"><h4 data-es="Especialista Estadística" data-en="Statistical Specialist">Especialista Estadística</h4><p data-es="Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar" data-en="National Observatory on Violence against Women and Family Members">Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar</p></div><span class="badge-now" data-es="Actual" data-en="Current">Actual</span></div>
+        <div class="job"><div class="logo img"><img src="assets/logos/pucp.png" alt="PUCP"></div><div class="jt"><h4 data-es="Docente a tiempo parcial" data-en="Part-time Lecturer">Docente a tiempo parcial</h4><p data-es="Laboratorio de Econometría: Stata · Departamento de Economía, PUCP" data-en="Econometrics Lab: Stata · Department of Economics, PUCP">Laboratorio de Econometría: Stata · Departamento de Economía, PUCP</p></div><span class="badge-now" data-es="Actual" data-en="Current">Actual</span></div>
         <div class="exp-lbl" data-es="Recorrido" data-en="Path">Recorrido</div>
         <div class="jobs">
-          <div class="job sm"><div class="logo" style="--c:#1a7f8e">WB</div><div class="jt"><h4>Government Analytics Fellow</h4><p data-es="Banco Mundial · hasta oct. 2026" data-en="World Bank · until Oct 2026">Banco Mundial · hasta oct. 2026</p></div></div>
-          <div class="job sm"><div class="logo" style="--c:#a2325a">WiE</div><div class="jt"><h4 data-es="Cofundadora" data-en="Co-founder">Cofundadora</h4><p>Women in Economics Peru</p></div></div>
-          <div class="job sm"><div class="logo" style="--c:#d06a2c">H</div><div class="jt"><h4 data-es="Voluntaria de contenidos" data-en="Content volunteer">Voluntaria de contenidos</h4><p>Hacedoras</p></div></div>
+          <div class="job sm"><div class="logo img"><img src="assets/logos/wb.png" alt="WB"></div><div class="jt"><h4 data-es="Ex becaria · Government Analytics" data-en="Former Fellow · Government Analytics">Ex becaria · Government Analytics</h4><p data-es="Banco Mundial · hasta oct. 2026" data-en="World Bank · until Oct 2026">Banco Mundial · hasta oct. 2026</p></div></div>
+          <div class="job sm"><div class="logo" style="--c:#a2325a">Women in Economics</div><div class="jt"><h4 data-es="Cofundadora" data-en="Co-founder">Cofundadora</h4><p>Women in Economics Peru</p></div></div>
+          <div class="job sm"><div class="logo" style="--c:#d06a2c">Hacedoras</div><div class="jt"><h4 data-es="Voluntaria de contenidos" data-en="Content volunteer">Voluntaria de contenidos</h4><p>Hacedoras</p></div></div>
           <div class="job sm"><div class="logo" style="--c:#2f4858">RENIEC</div><div class="jt"><h4 data-es="Especialista en Procesamiento de Datos" data-en="Data Processing Specialist">Especialista en Procesamiento de Datos</h4><p>RENIEC</p></div></div>
-          <div class="job sm"><div class="logo" style="--c:#3d7a3a">IPA</div><div class="jt"><h4 data-es="Analista de Investigación" data-en="Research Analyst">Analista de Investigación</h4><p>Innovations for Poverty Action</p></div></div>
-          <div class="job sm"><div class="logo" style="--c:#7a5a2a">MVCS</div><div class="jt"><h4 data-es="Ministerio de Vivienda" data-en="Ministry of Housing">Ministerio de Vivienda</h4><p data-es="Construcción y Saneamiento (MVCS)" data-en="Construction and Sanitation (MVCS)">Construcción y Saneamiento (MVCS)</p></div></div>
+          <div class="job sm"><div class="logo img"><img src="assets/logos/ipa.png" alt="IPA"></div><div class="jt"><h4 data-es="Analista de Investigación" data-en="Research Analyst">Analista de Investigación</h4><p>Innovations for Poverty Action</p></div></div>
+          <div class="job sm"><div class="logo img"><img src="assets/logos/mvcs.png" alt="MVCS"></div><div class="jt"><h4 data-es="Ministerio de Vivienda" data-en="Ministry of Housing">Ministerio de Vivienda</h4><p data-es="Construcción y Saneamiento (MVCS)" data-en="Construction and Sanitation (MVCS)">Construcción y Saneamiento (MVCS)</p></div></div>
         </div>
       </div>
     </div>
@@ -382,8 +389,8 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
       <div class="wb-txt">
         <span class="wb-k" data-es="Reconocimiento destacado" data-en="Featured recognition">Reconocimiento destacado</span>
         <h3 data-es="Seleccionada entre más de 100 postulantes" data-en="Selected from more than 100 applicants">Seleccionada entre más de 100 postulantes</h3>
-        <p data-es="Fui elegida para el programa de Government Analytics del Banco Mundial, que concluí en octubre de 2026." data-en="I was chosen for the World Bank's Government Analytics Program, which I completed in October 2026.">Fui elegida para el programa de Government Analytics del Banco Mundial, que concluí en octubre de 2026.</p>
-        <span class="wb-tag">World Bank · Government Analytics Fellow</span>
+        <p data-es="Fui becaria del programa de Government Analytics del Banco Mundial, que concluí en octubre de 2026." data-en="I was a fellow in the World Bank's Government Analytics Program, which I completed in October 2026.">Fui becaria del programa de Government Analytics del Banco Mundial, que concluí en octubre de 2026.</p>
+        <span class="wb-tag" data-es="Ex becaria · Banco Mundial" data-en="Former Fellow · World Bank">Ex becaria · Banco Mundial</span>
       </div>
       <div class="wb-viz" id="waffle" aria-label="1 de más de 100"></div>
     </div>
@@ -464,7 +471,7 @@ const ACH=[
   {n:'2026',t:['Datatón Nacional','National Datathon'],d:['Diseñé y publiqué la plataforma del concurso del MIMP, con aliados como UNFPA, Ipsos, Q-LAB PUCP y LabStat-INEI.',"Designed and launched the platform for MIMP's national competition, run with partners including UNFPA, Ipsos, Q-LAB PUCP and LabStat-INEI."]},
   {n:'4/4',t:['Indicadores oficiales reproducibles','Reproducible official indicators'],d:['Reproduje en Stata los indicadores oficiales de los cuatro módulos de la ENARES 2024.','Reproduced in Stata the official indicators for all four ENARES 2024 survey modules.']}]},
  {g:['Académicos','Academic'],c:'#7fc8f8',items:[
-  {n:'Lic.',t:['Licenciada en Economía','Bachelor\'s degree in Economics'],d:['Pontificia Universidad Católica del Perú (PUCP).','Pontifical Catholic University of Peru (PUCP).']},
+  {n:'Lic.',t:['Licenciada en Economía','Bachelor\'s degree in Economics'],d:['Por la Pontificia Universidad Católica del Perú (PUCP).','From the Pontifical Catholic University of Peru (PUCP).']},
   {n:'PUCP',t:['Docente a tiempo parcial','Part-time lecturer'],d:['Del Laboratorio de Econometría: Stata, en el Departamento de Economía de la PUCP.','For the Econometrics Lab: Stata, in the PUCP Department of Economics.']},
   {n:'1:1',t:['Retroalimentación personalizada','Personalized feedback'],d:['Automaticé los reportes de notas y comentarios para cada estudiante con Google Apps Script.','Automated grade reports and comments for every student with Google Apps Script.']}]},
  {g:['Comunidad','Community'],c:'#ff8fb1',items:[

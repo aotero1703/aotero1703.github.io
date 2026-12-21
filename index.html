@@ -74,8 +74,6 @@ nav .ao{font-family:Archivo;font-weight:900;color:#fff;background:var(--violet);
 .hero .sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:26px}
 .hero .name{font-family:Archivo;font-weight:900;font-size:clamp(26px,3vw,38px);color:var(--plum);letter-spacing:-.02em}
 .hero .role{font-family:Archivo;font-weight:700;font-size:clamp(15px,1.5vw,19px);color:var(--ink)}
-#cur1{left:62%;top:58%;animation:wander 9s ease-in-out infinite}
-@keyframes wander{0%,100%{transform:translate(0,0)}30%{transform:translate(40px,-30px)}60%{transform:translate(-30px,20px)}}
 
 /* keycaps */
 .keys{display:flex;gap:14px;perspective:600px;transform:rotate(-8deg)}
@@ -101,15 +99,23 @@ nav .ao{font-family:Archivo;font-weight:900;color:#fff;background:var(--violet);
 .cut .chip{position:absolute;background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);white-space:nowrap;animation:bob 5s ease-in-out infinite}
 .cut .c1{left:-18px;top:30%}.cut .c2{right:-24px;top:52%;animation-delay:-2s}.cut .c3{left:4%;bottom:8%;animation-delay:-3.5s}
 @keyframes bob{50%{transform:translateY(-8px)}}
-#cur2{right:18%;top:12%}
-.exp-table{border:1.5px solid var(--sel);position:relative;padding:8px 22px;background:rgba(255,255,255,.35)}
-.exp-table .row{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
-.exp-table .row:last-child{border-bottom:0}
-.exp-table .row:hover{background:rgba(107,63,160,.08);padding-left:10px}
-.exp-table .when{font-family:Archivo;font-weight:800;font-size:13px}
-.exp-table .when.now{color:var(--violet)}
-.exp-table h4{font-family:Archivo;font-weight:700;font-size:17px;line-height:1.2}
-.exp-table p{font-size:13.5px;color:var(--muted)}
+.exp{display:flex;flex-direction:column;gap:12px}
+.exp-lbl{font-family:Anton;font-size:22px;text-transform:uppercase;letter-spacing:.03em;color:var(--plum);margin-top:6px}
+.exp-lbl:not(:first-child){margin-top:18px}
+.job{display:flex;align-items:center;gap:16px;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 1px 0 var(--line),0 14px 30px -24px rgba(0,0,0,.5);transition:transform .25s,box-shadow .25s}
+.job:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 20px 36px -22px rgba(69,36,110,.55)}
+.job .logo{flex:none;width:58px;height:58px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Archivo;font-weight:900;font-size:15px;letter-spacing:-.02em;transition:transform .3s}
+.job:hover .logo{transform:rotate(-6deg) scale(1.05)}
+.job .jt{flex:1;min-width:0}
+.job h4{font-family:Archivo;font-weight:800;font-size:17px;line-height:1.2;letter-spacing:-.01em}
+.job p{font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.badge-now{flex:none;background:#efe6fa;color:var(--violet-d);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+.badge-now:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fb36b;margin-right:6px;vertical-align:1px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.job.sm{padding:12px;gap:12px;flex-direction:column;align-items:flex-start}
+.job.sm .logo{width:42px;height:42px;border-radius:10px;font-size:11.5px}
+.job.sm h4{font-size:14.5px}.job.sm p{font-size:12.5px}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:70px}
@@ -148,6 +154,8 @@ nav .ao{font-family:Archivo;font-weight:900;color:#fff;background:var(--violet);
 /* themes */
 .th-dash{background:#0f3b39;color:#eef6f4;--sel:#f3c969}
 .th-dash .pill.solid{--pc:#f3c969;--pt:#0f3b39}
+.th-datos{background:#fbf0e2;color:#2a1a14;--sel:#e0452f}
+.th-datos .pill.solid{--pc:#e0452f;--pt:#fff}
 .th-banco{background:#1b1e4a;color:#f1f0fb;--sel:#f39c3d}
 .th-banco .pill.solid{--pc:#f39c3d;--pt:#1b1e4a}
 .th-dataton{background:#1a1033;color:#f6f0ff;--sel:#ff6f91}
@@ -191,21 +199,40 @@ nav .ao{font-family:Archivo;font-weight:900;color:#fff;background:var(--violet);
 /* achievements */
 .ach-sec{padding:100px 0;background:var(--ink);color:#fff}
 .ach-sec h2{font-size:clamp(44px,7.5vw,104px)}
-.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#3a3440;margin-top:44px;border:1px solid #3a3440}
-.ach{background:var(--ink);padding:30px 26px;transition:background .3s}
-.ach:hover{background:#231e28}
-.ach .n{font-family:Anton;font-size:56px;line-height:1;color:#b58ae6;display:block;transition:transform .3s}
-.ach:hover .n{transform:translateX(6px)}
-.ach h4{font-family:Archivo;font-weight:800;font-size:19px;margin:14px 0 6px;letter-spacing:-.01em}
-.ach p{font-size:14.5px;color:#b9b2c2}
-.skills{margin-top:70px;display:grid;grid-template-columns:300px 1fr;gap:40px}
-.skills h3{font-family:Archivo;font-weight:900;font-size:28px;letter-spacing:-.02em}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tabs button{border:1.5px solid #4a4352;background:none;color:#cfc8d8;padding:8px 14px;border-radius:999px;font:500 13px Inter;cursor:pointer}
-.tabs button.on{background:#fff;color:var(--ink);border-color:#fff}
-.panel p{color:#b9b2c2}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips span{font-family:Anton;font-size:24px;text-transform:uppercase;padding:4px 14px;border:1.5px solid #b58ae6;color:#e8dcf7;border-radius:6px;animation:pop .35s both}
+.wb{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,#2a1f3a,#1c1622);border:1px solid #3a3440;border-radius:20px;padding:40px;margin-top:44px}
+.wb-k{font-family:Archivo;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b58ae6}
+.wb h3{font-family:Archivo;font-weight:900;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em;line-height:1;margin:12px 0 14px}
+.wb p{color:#cfc8d8;font-size:16px}
+.wb-tag{display:inline-block;margin-top:18px;border:1.5px solid #b58ae6;color:#e8dcf7;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.wb-viz{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;position:relative}
+.wb-viz span{aspect-ratio:1;border-radius:50%;background:#4a4352;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s}
+.wb-viz.in span{transform:scale(1)}
+.wb-viz span.me{background:#b58ae6;box-shadow:0 0 0 6px rgba(181,138,230,.25),0 0 22px #b58ae6;animation:glow 2s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(181,138,230,.12),0 0 30px #b58ae6}}
+.wb-viz span:hover{background:#7d7588}
+.wb-viz .lbl{position:absolute;font-family:Archivo;font-weight:800;font-size:13px;background:#fff;color:var(--ink);padding:5px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-140%);opacity:0;transition:opacity .4s 1.4s}
+.wb-viz.in .lbl{opacity:1}
+.ach-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.ach-col h3{font-family:Anton;font-size:24px;text-transform:uppercase;letter-spacing:.03em;padding-bottom:10px;border-bottom:2px solid var(--cc);color:var(--cc);margin-bottom:6px}
+.ach{padding:18px 0;border-bottom:1px solid #3a3440;transition:padding .25s}
+.ach:hover{padding-left:8px}
+.ach .n{font-family:Anton;font-size:40px;line-height:1;color:var(--cc);display:block}
+.ach h4{font-family:Archivo;font-weight:800;font-size:17px;margin:8px 0 4px;letter-spacing:-.01em}
+.ach p{font-size:14px;color:#b9b2c2}
+.skills-h{font-family:Archivo;font-weight:900;font-size:clamp(34px,4.5vw,56px);letter-spacing:-.03em;margin-top:80px}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.sk{background:#201b25;border:1px solid #3a3440;border-radius:18px;padding:22px;transition:transform .25s,border-color .25s}
+.sk:hover{transform:translateY(-4px);border-color:var(--sc)}
+.sk .top{display:flex;align-items:center;gap:12px}
+.sk .ic{width:44px;height:44px;border-radius:12px;background:var(--sc);display:flex;align-items:center;justify-content:center;flex:none}
+.sk .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sk h4{font-family:Archivo;font-weight:800;font-size:18px}
+.sk p{font-size:13.5px;color:#b9b2c2;margin:10px 0 16px;min-height:40px}
+.kc{display:flex;flex-wrap:wrap;gap:10px}
+.kc span{background:#f8f8f6;color:#1d1b20;font-family:Archivo;font-weight:800;font-size:13.5px;padding:8px 12px;border-radius:9px;box-shadow:0 4px 0 #b9b6b1;cursor:default;transition:transform .1s,box-shadow .1s;user-select:none}
+.kc span:hover{transform:translateY(3px);box-shadow:0 1px 0 #b9b6b1}
+.kc span.hl{background:var(--sc);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--sc) 55%,#000)}
+.kc span.hl:hover{box-shadow:0 1px 0 color-mix(in srgb,var(--sc) 55%,#000)}
 
 /* contact */
 .contact{padding:120px 0 60px;text-align:center}
@@ -248,15 +275,16 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
   .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:110px}
   .t-a,.t-d{grid-column:span 2;grid-row:span 2}.t-b,.t-c,.t-e{grid-column:span 1;grid-row:span 2}
   .dgrid{grid-template-columns:repeat(2,1fr)}
-  .cards,.ach-grid{grid-template-columns:1fr}
-  .skills{grid-template-columns:1fr;gap:16px}
+  .cards,.ach-cols,.skill-grid{grid-template-columns:1fr}
+  .wb{grid-template-columns:1fr;padding:26px}
   nav a.hm{display:none}
   .mframe{aspect-ratio:3/4}
 }
 @media (max-width:560px){
   .key{width:64px;height:64px;font-size:28px;border-radius:13px}
   .dgrid{grid-template-columns:1fr}
-  .exp-table .row{grid-template-columns:1fr;gap:4px}
+  .jobs{grid-template-columns:1fr}
+  .badge-now{display:none}
   .cut .c2{right:-6px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -282,7 +310,6 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
     <div class="hero-top">
       <div style="position:relative">
         <h1 class="display"><span class="sel reveal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span data-es="Portafolio" data-en="Portfolio">Portafolio</span></span></h1>
-        <div class="cursor" id="cur1"><svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.6L21 10.8z" fill="#151217" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Alexandra</b></div>
       </div>
       <div class="keys" aria-label="2026">
         <button class="key">2</button><button class="key">0</button><button class="key">2</button><button class="key">6</button>
@@ -307,25 +334,27 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
           <div class="chip c1">💻 R · Stata · Python</div>
           <div class="chip c2" data-es="💜 Igualdad de género" data-en="💜 Gender equality">💜 Igualdad de género</div>
           <div class="chip c3">📊 Power BI</div>
-          <div class="cursor" id="cur2"><svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.6L21 10.8z" fill="#151217" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
         </div>
       </div>
-      <div class="exp-table reveal">
-        <span class="sel" style="position:absolute;inset:0;outline:0;padding:0;pointer-events:none"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <div class="row"><div class="when now" data-es="Actual" data-en="Current">Actual</div><div><h4 data-es="Especialista Estadística" data-en="Statistical Specialist">Especialista Estadística</h4><p data-es="Observatorio Nacional de la Violencia · MIMP" data-en="National Observatory on Violence against Women · MIMP">Observatorio Nacional de la Violencia · MIMP</p></div></div>
-        <div class="row"><div class="when now" data-es="Actual" data-en="Current">Actual</div><div><h4 data-es="Docente de Econometría (Stata)" data-en="Econometrics Instructor (Stata)">Docente de Econometría (Stata)</h4><p>Pontificia Universidad Católica del Perú (PUCP)</p></div></div>
-        <div class="row"><div class="when" data-es="Hasta oct. 2026" data-en="Until Oct 2026">Hasta oct. 2026</div><div><h4>Government Analytics Fellow</h4><p data-es="Banco Mundial" data-en="World Bank">Banco Mundial</p></div></div>
-        <div class="row"><div class="when" data-es="Cofundadora" data-en="Co-founder">Cofundadora</div><div><h4>Women in Economics Peru</h4><p data-es="Comunidad de mujeres economistas" data-en="Community of women economists">Comunidad de mujeres economistas</p></div></div>
-        <div class="row"><div class="when" data-es="Voluntaria" data-en="Volunteer">Voluntaria</div><div><h4>Hacedoras</h4><p data-es="Equipo de contenidos" data-en="Content team">Equipo de contenidos</p></div></div>
-        <div class="row"><div class="when" data-es="Anterior" data-en="Previous">Anterior</div><div><h4 data-es="Especialista en Procesamiento de Datos" data-en="Data Processing Specialist">Especialista en Procesamiento de Datos</h4><p>RENIEC</p></div></div>
-        <div class="row"><div class="when" data-es="Anterior" data-en="Previous">Anterior</div><div><h4 data-es="Analista de Investigación" data-en="Research Analyst">Analista de Investigación</h4><p>Innovations for Poverty Action (IPA)</p></div></div>
-        <div class="row"><div class="when" data-es="Anterior" data-en="Previous">Anterior</div><div><h4 data-es="Ministerio de Vivienda, Construcción y Saneamiento" data-en="Ministry of Housing, Construction and Sanitation">Ministerio de Vivienda, Construcción y Saneamiento</h4><p>MVCS</p></div></div>
+      <div class="exp reveal">
+        <div class="exp-lbl" data-es="Hoy" data-en="Now">Hoy</div>
+        <div class="job"><div class="logo" style="--c:#6b3fa0">MIMP</div><div class="jt"><h4 data-es="Especialista Estadística" data-en="Statistical Specialist">Especialista Estadística</h4><p data-es="Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar" data-en="National Observatory on Violence against Women and Family Members">Observatorio Nacional de la Violencia contra las Mujeres y los Integrantes del Grupo Familiar</p></div><span class="badge-now" data-es="Actual" data-en="Current">Actual</span></div>
+        <div class="job"><div class="logo" style="--c:#0b3d6e">PUCP</div><div class="jt"><h4 data-es="Docente de Econometría (Stata)" data-en="Econometrics Instructor (Stata)">Docente de Econometría (Stata)</h4><p data-es="Pontificia Universidad Católica del Perú" data-en="Pontifical Catholic University of Peru">Pontificia Universidad Católica del Perú</p></div><span class="badge-now" data-es="Actual" data-en="Current">Actual</span></div>
+        <div class="exp-lbl" data-es="Recorrido" data-en="Path">Recorrido</div>
+        <div class="jobs">
+          <div class="job sm"><div class="logo" style="--c:#1a7f8e">WB</div><div class="jt"><h4>Government Analytics Fellow</h4><p data-es="Banco Mundial · hasta oct. 2026" data-en="World Bank · until Oct 2026">Banco Mundial · hasta oct. 2026</p></div></div>
+          <div class="job sm"><div class="logo" style="--c:#a2325a">WiE</div><div class="jt"><h4 data-es="Cofundadora" data-en="Co-founder">Cofundadora</h4><p>Women in Economics Peru</p></div></div>
+          <div class="job sm"><div class="logo" style="--c:#d06a2c">H</div><div class="jt"><h4 data-es="Voluntaria de contenidos" data-en="Content volunteer">Voluntaria de contenidos</h4><p>Hacedoras</p></div></div>
+          <div class="job sm"><div class="logo" style="--c:#2f4858">RENIEC</div><div class="jt"><h4 data-es="Especialista en Procesamiento de Datos" data-en="Data Processing Specialist">Especialista en Procesamiento de Datos</h4><p>RENIEC</p></div></div>
+          <div class="job sm"><div class="logo" style="--c:#3d7a3a">IPA</div><div class="jt"><h4 data-es="Analista de Investigación" data-en="Research Analyst">Analista de Investigación</h4><p>Innovations for Poverty Action</p></div></div>
+          <div class="job sm"><div class="logo" style="--c:#7a5a2a">MVCS</div><div class="jt"><h4 data-es="Ministerio de Vivienda" data-en="Ministry of Housing">Ministerio de Vivienda</h4><p data-es="Construcción y Saneamiento (MVCS)" data-en="Construction and Sanitation (MVCS)">Construcción y Saneamiento (MVCS)</p></div></div>
+        </div>
       </div>
     </div>
     <div class="stats">
       <div class="stat reveal"><b data-count="12">0</b><span data-es="tableros Power BI rediseñados" data-en="Power BI dashboards redesigned">tableros Power BI rediseñados</span></div>
       <div class="stat reveal"><b data-count="7">0</b><span data-es="entidades del Estado detrás de los datos" data-en="government agencies behind the data">entidades del Estado detrás de los datos</span></div>
-      <div class="stat reveal"><b data-count="3">0</b><span data-es="plataformas web publicadas" data-en="published web platforms">plataformas web publicadas</span></div>
+      <div class="stat reveal"><b data-count="4">0</b><span data-es="plataformas web publicadas" data-en="published web platforms">plataformas web publicadas</span></div>
       <div class="stat reveal"><b data-count="4">0</b><span data-es="módulos de la ENARES 2024 procesados" data-en="ENARES 2024 survey modules processed">módulos de la ENARES 2024 procesados</span></div>
     </div>
   </div>
@@ -346,11 +375,18 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
 <section class="ach-sec" id="logros">
   <div class="wrap">
     <h2 class="h reveal" data-es="Logros" data-en="Achievements">Logros</h2>
-    <div class="ach-grid" id="achgrid"></div>
-    <div class="skills">
-      <div class="reveal"><h3 data-es="Herramientas y métodos" data-en="Tools &amp; methods">Herramientas y métodos</h3></div>
-      <div class="reveal"><div class="tabs" id="stabs"></div><div class="panel" id="spanel"></div></div>
+    <div class="wb reveal">
+      <div class="wb-txt">
+        <span class="wb-k" data-es="Reconocimiento destacado" data-en="Featured recognition">Reconocimiento destacado</span>
+        <h3 data-es="Seleccionada entre más de 100 postulantes" data-en="Selected from more than 100 applicants">Seleccionada entre más de 100 postulantes</h3>
+        <p data-es="Fui elegida para el programa de Government Analytics del Banco Mundial, que concluí en octubre de 2026." data-en="I was chosen for the World Bank's Government Analytics Program, which I completed in October 2026.">Fui elegida para el programa de Government Analytics del Banco Mundial, que concluí en octubre de 2026.</p>
+        <span class="wb-tag">World Bank · Government Analytics Fellow</span>
+      </div>
+      <div class="wb-viz" id="waffle" aria-label="1 de más de 100"></div>
     </div>
+    <div class="ach-cols" id="achcols"></div>
+    <h3 class="skills-h reveal" data-es="Herramientas y métodos" data-en="Tools &amp; methods">Herramientas y métodos</h3>
+    <div class="skill-grid" id="skillgrid"></div>
   </div>
 </section>
 
@@ -385,19 +421,25 @@ const CASES=[
   intro:{es:'Rediseñé los tableros del Observatorio Nacional con datos de siete entidades del Estado. Elige uno y explóralo en vivo sin salir de esta página.',en:"I redesigned the National Observatory's dashboards using data from seven government agencies. Pick one and explore it live without leaving this page."},
   meta:[['Rol','Role','Rediseño, limpieza y visualización','Redesign, data cleaning and visualization'],['Herramientas','Tools','Power BI, R, Stata, Excel','Power BI, R, Stata, Excel'],['Contexto','Context','Datos de INEI, MININTER, Poder Judicial, Ministerio Público, MINSA, MINJUSDH y MIMP','Data from INEI, Interior, Judiciary, Public Prosecutor, Health, Justice and MIMP'],['Resultado','Outcome','12 tableros publicados en el portal del Observatorio','12 dashboards published on the Observatory portal']],
   dash:true},
- {id:'banco',theme:'th-banco',num:'02',
+ {id:'datos',theme:'th-datos',num:'02',
+  t:{es:'Datos y evidencias',en:'Data & Evidence'},
+  intro:{es:'El portal del Observatorio Nacional: explica cómo se obtienen los datos de violencia y reúne indicadores, tableros por institución y publicaciones en un solo lugar.',en:"The National Observatory's portal: it explains how violence data are produced and brings together indicators, dashboards by agency and publications in one place."},
+  meta:[['Rol','Role','Diseño, desarrollo y contenidos','Design, development and content'],['Herramientas','Tools','HTML, CSS, JavaScript, IA, Vercel','HTML, CSS, JavaScript, AI, Vercel'],['Contexto','Context','Observatorio Nacional · MIMP · 7 entidades del Consejo Directivo','National Observatory · MIMP · 7 member agencies'],['Resultado','Outcome','Video guía, ruta de los datos, gráficos descargables y un asistente que responde con el catálogo','Video guide, data pathway, downloadable charts and an assistant that answers from the catalog']],
+  site:'https://datos-evidencias-observatorio.vercel.app/',
+  tiles:[['t-a','mosaic/datos0.jpg','¿Cómo se obtienen los datos?','How data are produced'],['t-b','mosaic/datos2.jpg','Tableros por institución','Dashboards by agency'],['t-d','mosaic/datos1.jpg','Gráficos de encuestas','Survey charts'],['t-d','tableros/cemf.jpg','Indicadores','Indicators']]},
+ {id:'banco',theme:'th-banco',num:'03',
   t:{es:'Banco de Evidencias',en:'Evidence Bank'},
   intro:{es:'Diseñé y desarrollé el sitio del Observatorio que organiza investigaciones de distintas instituciones, servicios, indicadores y fuentes oficiales sobre violencia contra las mujeres.',en:'I designed and built the Observatory site that organizes research from many institutions, services, indicators and official data on violence against women.'},
   meta:[['Rol','Role','Diseño y desarrollo web','Web design and development'],['Herramientas','Tools','HTML, CSS, JavaScript, JSON, Vercel','HTML, CSS, JavaScript, JSON, Vercel'],['Contexto','Context','Observatorio Nacional · MIMP · Ley N.° 30364','National Observatory · MIMP · Law No. 30364'],['Resultado','Outcome','Buscador, mapa de brechas de evidencia y ruta de servicios, sin servidor','Search, evidence-gap map and service pathway, fully serverless']],
   site:'https://banco-evidencias-mimp.vercel.app/',code:'https://github.com/aotero1703/mapa-evidencias-mimp',
   tiles:[['t-a','banco.jpg','Inicio','Home'],['t-b','mosaic/banco1.jpg','Mapa de brechas','Evidence-gap map'],['t-d','mosaic/banco0.jpg','Evidencia científica','Research'],['t-d','mosaic/banco2.jpg','Servicios','Services']]},
- {id:'dataton',theme:'th-dataton',num:'03',
+ {id:'dataton',theme:'th-dataton',num:'04',
   t:{es:'Datatón Nacional 2026',en:'National Datathon 2026'},
   intro:{es:'Plataforma del concurso nacional de soluciones basadas en datos contra la violencia hacia niñas, adolescentes y mujeres.',en:'Platform for the national competition for data-driven solutions to violence against girls, adolescents and women.'},
   meta:[['Rol','Role','Diseño y desarrollo de la plataforma','Platform design and development'],['Herramientas','Tools','HTML, JavaScript, Python, Vercel','HTML, JavaScript, Python, Vercel'],['Contexto','Context','MIMP con UNFPA, Ipsos, Q-LAB PUCP y LabStat-INEI','MIMP with UNFPA, Ipsos, Q-LAB PUCP and LabStat-INEI'],['Resultado','Outcome','Ruta del concurso, formación, fuentes de datos, evaluación y mapa de participación','Schedule, training, data sources, judging and participation map']],
   site:'https://dataton-mimp-2026.vercel.app/',code:'https://github.com/aotero1703/DATATON-WEB',
   tiles:[['t-a','dataton.jpg','Inicio','Home'],['t-b','mosaic/dataton0.jpg','La ruta','Schedule'],['t-d','mosaic/dataton1.jpg','Formación','Training'],['t-d','mosaic/dataton2.jpg','Fuentes de datos','Data sources']]},
- {id:'territorios',theme:'th-terr',num:'04',
+ {id:'territorios',theme:'th-terr',num:'05',
   t:{es:'Territorios Prioritarios',en:'Priority Territories'},
   intro:{es:'¿En qué provincias conviene intervenir primero? Un mapa interactivo de los casos atendidos por los Centros Emergencia Mujer.',en:"Where should interventions start? An interactive map of cases handled by Women's Emergency Centers."},
   meta:[['Rol','Role','Análisis y desarrollo','Analysis and development'],['Herramientas','Tools','D3.js, Python, pruebas automatizadas','D3.js, Python, automated tests'],['Contexto','Context','Casos atendidos por los CEM, por provincia','Women\'s Emergency Center cases, by province'],['Resultado','Outcome','Tasas por 100 000 hab., filtros y trazabilidad de cada dato','Rates per 100,000 people, filters and documented sources']],
@@ -410,27 +452,37 @@ const MORE=[
  {ico:'🎬',k:['Automatización','Automation'],t:['Herramientas para grabaciones','Recording tools'],d:['Scripts para Windows pensados para quien no programa: descargan todas las grabaciones de Zoom ordenadas por año y mes, y cortan videos sin perder calidad.','Windows scripts for non-programmers: download all Zoom cloud recordings sorted by year and month, and split videos without losing quality.'],tags:['PowerShell','Zoom API'],u:'https://github.com/aotero1703/zoom-descargar-grabaciones'}
 ];
 const INTERNAL=[
- {k:['🔒 Privado · MIMP','🔒 Private · MIMP'],t:['Datos y evidencias del Observatorio','Observatory Data & Evidence'],d:['Portal con la tendencia trimestral de los CEM, la vigencia de los datos de cada entidad, la ruta del caso con los tableros rediseñados y un asistente con IA que responde solo con el catálogo.',"A portal with quarterly trends from Women's Emergency Centers, how up to date each agency's data is, the path a case follows (with the redesigned dashboards) and an AI assistant that answers only from the catalog."]},
  {k:['🔒 Privado · MVCS','🔒 Private · MVCS'],t:['Seguimiento de campo · Línea Final 2024','Fieldwork monitoring · 2024 Endline'],d:['Tablero diario del levantamiento para el PNVR: avance por supervisor y encuestador, estado de cada hogar y reportes en Excel, alimentado desde Colab.','Daily fieldwork dashboard for a National Rural Housing Program (PNVR) survey: progress by supervisor and enumerator, household status and Excel reports, updated from Colab.']},
  {k:['🔒 Privado','🔒 Private'],t:['Descargas automatizadas de SurveyCTO','Automated SurveyCTO downloads'],d:['Cuadernos de Python para descargar bases y archivos de SurveyCTO, completos o de forma selectiva.','Python notebooks that download SurveyCTO data and files, in full or selectively.']}
 ];
 const ACH=[
- {n:'12',t:['Tableros rediseñados','Dashboards redesigned'],d:['Para el Observatorio, con datos de INEI, MININTER, Poder Judicial, Ministerio Público, MINSA, MINJUSDH y MIMP.','For the Observatory, using data from INEI, the Ministry of the Interior, the Judiciary, the Public Prosecutor, the Ministry of Health, the Ministry of Justice and MIMP.']},
- {n:'WB',t:['Government Analytics Fellow','Government Analytics Fellow'],d:['Fui parte del programa de Government Analytics del Banco Mundial, que concluí en octubre de 2026.','Completed the World Bank Government Analytics Program in October 2026.']},
- {n:'2026',t:['Datatón Nacional','National Datathon'],d:['Diseñé y publiqué la plataforma del concurso del MIMP, con aliados como UNFPA, Ipsos, Q-LAB PUCP y LabStat-INEI.',"Designed and launched the platform for MIMP's national competition, run with partners including UNFPA, Ipsos, Q-LAB PUCP and LabStat-INEI."]},
- {n:'4/4',t:['Indicadores oficiales reproducibles','Reproducible official indicators'],d:['Reproduje en Stata los indicadores oficiales de los cuatro módulos de la ENARES 2024.','Reproduced in Stata the official indicators for all four ENARES 2024 survey modules.']},
- {n:'WiE',t:['Cofundadora de Women in Economics Peru','Co-founder, Women in Economics Peru'],d:['Impulso una comunidad que conecta a mujeres economistas en el Perú y visibiliza su trabajo.','Helping build a community that connects women economists in Peru and makes their work more visible.']},
- {n:'PUCP',t:['Docente de Econometría','Econometrics instructor'],d:['Enseño econometría aplicada con Stata y automaticé los reportes de notas y retroalimentación para cada estudiante.','I teach applied econometrics with Stata, and I automated personalized grade reports and feedback for every student.']}
+ {g:['Profesionales','Professional'],c:'#f3c969',items:[
+  {n:'12',t:['Tableros rediseñados','Dashboards redesigned'],d:['Para el Observatorio, con datos de INEI, MININTER, Poder Judicial, Ministerio Público, MINSA, MINJUSDH y MIMP.','For the Observatory, using data from INEI, the Ministry of the Interior, the Judiciary, the Public Prosecutor, the Ministry of Health, the Ministry of Justice and MIMP.']},
+  {n:'2026',t:['Datatón Nacional','National Datathon'],d:['Diseñé y publiqué la plataforma del concurso del MIMP, con aliados como UNFPA, Ipsos, Q-LAB PUCP y LabStat-INEI.',"Designed and launched the platform for MIMP's national competition, run with partners including UNFPA, Ipsos, Q-LAB PUCP and LabStat-INEI."]},
+  {n:'4/4',t:['Indicadores oficiales reproducibles','Reproducible official indicators'],d:['Reproduje en Stata los indicadores oficiales de los cuatro módulos de la ENARES 2024.','Reproduced in Stata the official indicators for all four ENARES 2024 survey modules.']}]},
+ {g:['Académicos','Academic'],c:'#7fc8f8',items:[
+  {n:'PUCP',t:['Docente de Econometría','Econometrics instructor'],d:['Enseño econometría aplicada con Stata en la Pontificia Universidad Católica del Perú.','I teach applied econometrics with Stata at the Pontifical Catholic University of Peru.']},
+  {n:'1:1',t:['Retroalimentación personalizada','Personalized feedback'],d:['Automaticé los reportes de notas y comentarios para cada estudiante con Google Apps Script.','Automated grade reports and comments for every student with Google Apps Script.']}]},
+ {g:['Comunidad','Community'],c:'#ff8fb1',items:[
+  {n:'WiE',t:['Cofundadora de Women in Economics Peru','Co-founder, Women in Economics Peru'],d:['Impulso una comunidad que conecta a mujeres economistas en el Perú y visibiliza su trabajo.','Helping build a community that connects women economists in Peru and makes their work more visible.']},
+  {n:'H',t:['Voluntaria en Hacedoras','Volunteer at Hacedoras'],d:['Formo parte del equipo de contenidos.','Member of the content team.']}]}
 ];
+const IC={
+ code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+ clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'
+};
 const SKILLS=[
- {t:['Programación','Programming'],i:['R','Stata','Python','pandas','LaTeX'],d:['Pipelines reproducibles de limpieza, validación e indicadores.','Reproducible pipelines for cleaning, validation and indicators.']},
- {t:['Evaluación de impacto','Impact evaluation'],i:[['Experimentos','Experiments'],['Cuasiexperimentos','Quasi-experiments'],['Inferencia causal','Causal inference']],d:['Métodos rigurosos aplicados a preguntas de política pública.','Rigorous methods applied to public policy questions.']},
- {t:['Encuestas','Surveys'],i:['SurveyCTO','XLSForm',['Monitoreo de campo','Field monitoring']],d:['Programación de cuestionarios, recolección y seguimiento diario del campo.','Questionnaire programming, data collection and daily field monitoring.']},
- {t:['Visualización','Visualization'],i:['Power BI','D3.js'],d:['Tableros claros para que los datos se usen en decisiones.','Clear dashboards that help people use data to make decisions.']},
- {t:['Web y automatización','Web & automation'],i:['HTML','CSS','JavaScript','Vercel','Apps Script','PowerShell'],d:['Plataformas y herramientas que ahorran trabajo repetitivo.','Platforms and tools that cut down on repetitive work.']},
- {t:['Geoespacial','Geospatial'],i:['ArcGIS','REDATAM'],d:['Análisis territorial para decidir dónde intervenir primero.','Territorial analysis to help decide where to intervene first.']}
+ {t:['Programación estadística','Statistical programming'],ic:'code',c:'#8a5cd0',i:['R','Stata','Python','pandas','LaTeX'],hl:[0,1,2],d:['Pipelines reproducibles de limpieza, validación e indicadores.','Reproducible pipelines for cleaning, validation and indicators.']},
+ {t:['Evaluación de impacto','Impact evaluation'],ic:'target',c:'#d0566e',i:[['Experimentos','Experiments'],['Cuasiexperimentos','Quasi-experiments'],['Inferencia causal','Causal inference']],hl:[2],d:['Métodos rigurosos aplicados a preguntas de política pública.','Rigorous methods applied to public policy questions.']},
+ {t:['Encuestas','Surveys'],ic:'clip',c:'#2f9e8f',i:['SurveyCTO','XLSForm',['Monitoreo de campo','Field monitoring']],hl:[0],d:['Programación de cuestionarios, recolección y seguimiento diario del campo.','Questionnaire programming, data collection and daily field monitoring.']},
+ {t:['Visualización','Visualization'],ic:'chart',c:'#e0a526',i:['Power BI','D3.js',['Diseño de tableros','Dashboard design']],hl:[0],d:['Tableros claros para que los datos se usen en decisiones.','Clear dashboards that help people use data to make decisions.']},
+ {t:['Web y automatización','Web & automation'],ic:'bolt',c:'#3f7fd6',i:['HTML','CSS','JavaScript','Vercel','Apps Script','PowerShell'],hl:[2],d:['Plataformas y herramientas que ahorran trabajo repetitivo.','Platforms and tools that cut down on repetitive work.']},
+ {t:['Geoespacial','Geospatial'],ic:'map',c:'#5a9e45',i:['ArcGIS','REDATAM',['Mapas','Maps']],hl:[0],d:['Análisis territorial para decidir dónde intervenir primero.','Territorial analysis to help decide where to intervene first.']}
 ];
-const MQ=['R','Stata','Python','Power BI','SurveyCTO','D3.js','ArcGIS','REDATAM','Excel','JavaScript','LaTeX','Apps Script'];
 
 (function(){
   let lang='es';
@@ -447,7 +499,7 @@ const MQ=['R','Stata','Python','Power BI','SurveyCTO','D3.js','ArcGIS','REDATAM'
   /* cases */
   let dsel='all';
   function tileBtn(cls,img,label,u,kind,title){
-    return `<button class="tile ${cls} reveal" data-u="${u}" data-k="${kind}" data-t="${title}"><img src="assets/${img}" alt="${label}" loading="lazy"><span class="lbl"><b>${label}</b><em>${T('Ver en vivo ↗','Live ↗')}</em></span></button>`;
+    return `<button class="tile ${cls} reveal" data-u="${u}" data-k="${kind}" data-t="${title}"><img src="assets/${img}" alt="${label}" loading="lazy"><span class="lbl"><b>${label}</b><em>${T('Ver en vivo','Live')}</em></span></button>`;
   }
   function renderCases(){
     $('#cases').innerHTML=CASES.map(c=>{
@@ -458,13 +510,13 @@ const MQ=['R','Stata','Python','Power BI','SurveyCTO','D3.js','ArcGIS','REDATAM'
         <p style="margin-top:22px;font-size:14px;opacity:.7">${T('Los datos pertenecen a cada entidad; el rediseño, la limpieza y la visualización son míos.','The data belong to each source agency; the redesign, data cleaning and visualization are my work.')}</p>`;
       } else {
         body=`<div class="mosaic">${c.tiles.map(t=>tileBtn(t[0],t[1],T(t[2],t[3]),c.site,L(c.t),L(c.t))).join('')}</div>
-        <div class="links reveal"><a class="pill solid" href="${c.site}" target="_blank" rel="noopener">${T('Visitar el sitio ↗','Visit the site ↗')}</a><a class="pill" href="${c.code}" target="_blank" rel="noopener">${T('Ver el código','View the code')}</a></div>`;
+        <div class="links reveal"><a class="pill solid" href="${c.site}" target="_blank" rel="noopener">${T('Visitar el sitio','Visit the site')}</a>${c.code?`<a class="pill" href="${c.code}" target="_blank" rel="noopener">${T('Ver el código','View the code')}</a>`:''}</div>`;
       }
       return `<section class="case ${c.theme}" id="${c.id}"><div class="wrap" style="position:relative">
-        <div class="case-head"><div><span class="num reveal">${c.num} / 04</span><h2 class="h"><span class="sel reveal">${H}${L(c.t)}</span></h2></div><p class="intro reveal">${L(c.intro)}</p></div>
+        <div class="case-head"><div><span class="num reveal">${c.num} / 0${CASES.length}</span><h2 class="h"><span class="sel reveal">${H}${L(c.t)}</span></h2></div><p class="intro reveal">${L(c.intro)}</p></div>
         ${meta}${body}</div></section>`;
     }).join('');
-    $$('#cases .tile').forEach(b=>b.onclick=()=>openFrame(b.dataset.k,b.dataset.t,b.dataset.u,T('Abrir en otra pestaña ↗','Open in new tab ↗')));
+    $$('#cases .tile').forEach(b=>b.onclick=()=>openFrame(b.dataset.k,b.dataset.t,b.dataset.u,T('Abrir en otra pestaña','Open in new tab')));
     renderDash(); watch();
   }
   function renderDash(){
@@ -472,23 +524,19 @@ const MQ=['R','Stata','Python','Power BI','SurveyCTO','D3.js','ArcGIS','REDATAM'
     $('#dfilters').innerHTML=`<button data-e="all" class="${dsel==='all'?'on':''}">${T('Todos','All')}<span class="n">${DASH.length}</span></button>`+ents.map(e=>`<button data-e="${e}" class="${dsel===e?'on':''}">${e}<span class="n">${DASH.filter(d=>d.ent===e).length}</span></button>`).join('');
     $$('#dfilters button').forEach(b=>b.onclick=()=>{dsel=b.dataset.e;renderDash();});
     $('#dgrid').innerHTML=DASH.map((d,i)=>[d,i]).filter(([d])=>dsel==='all'||d.ent===dsel).map(([d,i],k)=>
-      `<button class="tile" style="animation-delay:${k*45}ms" data-i="${i}"><img src="assets/tableros/${d.img}.jpg" alt="" loading="lazy"><span class="lbl"><em>▶ ${T('Explorar','Explore')}</em></span><span class="cap"><small>${d.ent}</small><b>${T(d.es,d.en)}</b></span></button>`).join('');
-    $$('#dgrid .tile').forEach(b=>b.onclick=()=>{const d=DASH[b.dataset.i];openFrame('Power BI · '+d.ent,T(d.es,d.en),d.u,T('Abrir en Power BI ↗','Open in Power BI ↗'));});
+      `<button class="tile" style="animation-delay:${k*45}ms" data-i="${i}"><img src="assets/tableros/${d.img}.jpg" alt="" loading="lazy"><span class="lbl"><em>${T('Explorar','Explore')}</em></span><span class="cap"><small>${d.ent}</small><b>${T(d.es,d.en)}</b></span></button>`).join('');
+    $$('#dgrid .tile').forEach(b=>b.onclick=()=>{const d=DASH[b.dataset.i];openFrame('Power BI · '+d.ent,T(d.es,d.en),d.u,T('Abrir en Power BI','Open in Power BI'));});
   }
 
   /* more, internal, achievements, skills */
   function renderRest(){
-    $('#morecards').innerHTML=MORE.map(m=>`<div class="card reveal"><div class="ico">${m.ico}</div><div class="k">${L(m.k)}</div><h3>${L(m.t)}</h3><p>${L(m.d)}</p><div class="tags">${m.tags.map(t=>`<span>${t.includes('|')?L(t.split('|')):t}</span>`).join('')}</div><a class="go" href="${m.u}" target="_blank" rel="noopener">${T('Ver el código →','View the code →')}</a></div>`).join('');
+    $('#morecards').innerHTML=MORE.map(m=>`<div class="card reveal"><div class="ico">${m.ico}</div><div class="k">${L(m.k)}</div><h3>${L(m.t)}</h3><p>${L(m.d)}</p><div class="tags">${m.tags.map(t=>`<span>${t.includes('|')?L(t.split('|')):t}</span>`).join('')}</div><a class="go" href="${m.u}" target="_blank" rel="noopener">${T('Ver el código','View the code')}</a></div>`).join('');
     $('#intcards').innerHTML=INTERNAL.map(m=>`<div class="card locked reveal"><div class="k" style="margin-top:0">${L(m.k)}</div><h3>${L(m.t)}</h3><p>${L(m.d)}</p></div>`).join('');
-    $('#achgrid').innerHTML=ACH.map(a=>`<div class="ach reveal"><span class="n">${a.n}</span><h4>${L(a.t)}</h4><p>${L(a.d)}</p></div>`).join('');
-    renderSkills(); watch();
-  }
-  let si=0;
-  function renderSkills(){
-    $('#stabs').innerHTML=SKILLS.map((s,i)=>`<button class="${i===si?'on':''}" data-i="${i}">${L(s.t)}</button>`).join('');
-    $$('#stabs button').forEach(b=>b.onclick=()=>{si=+b.dataset.i;renderSkills();});
-    const s=SKILLS[si];
-    $('#spanel').innerHTML=`<p>${L(s.d)}</p><div class="chips">${s.i.map((x,k)=>`<span style="animation-delay:${k*60}ms">${L(x)}</span>`).join('')}</div>`;
+    $('#achcols').innerHTML=ACH.map(g=>`<div class="ach-col reveal" style="--cc:${g.c}"><h3>${L(g.g)}</h3>${g.items.map(a=>`<div class="ach"><span class="n">${a.n}</span><h4>${L(a.t)}</h4><p>${L(a.d)}</p></div>`).join('')}</div>`).join('');
+    $('#skillgrid').innerHTML=SKILLS.map(k=>`<div class="sk reveal" style="--sc:${k.c}"><div class="top"><div class="ic"><svg viewBox="0 0 24 24">${IC[k.ic]}</svg></div><h4>${L(k.t)}</h4></div><p>${L(k.d)}</p><div class="kc">${k.i.map((x,j)=>`<span class="${k.hl.includes(j)?'hl':''}">${L(x)}</span>`).join('')}</div></div>`).join('');
+    const w=$('#waffle'); if(!w.children.length){ let h=''; for(let i=0;i<100;i++) h+=`<span class="${i===44?'me':''}" style="transition-delay:${(i%10+Math.floor(i/10))*25}ms"></span>`; w.innerHTML=h+'<b class="lbl"></b>'; }
+    const me=w.querySelector('.me'), lb=w.querySelector('.lbl'); lb.textContent=T('Yo','Me'); requestAnimationFrame(()=>{lb.style.left=(me.offsetLeft+me.offsetWidth/2)+'px';lb.style.top=me.offsetTop+'px';});
+    w.classList.add('reveal'); watch();
   }
 
   /* modal */
@@ -506,11 +554,9 @@ const MQ=['R','Stata','Python','Power BI','SurveyCTO','D3.js','ArcGIS','REDATAM'
   $$('.key').forEach(k=>{k.onclick=()=>{k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);};});
   addEventListener('keydown',e=>{if(['2','0','6'].includes(e.key)){const ks=$$('.key').filter(k=>k.textContent===e.key);ks.forEach(k=>{k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);});}});
 
-  /* cursor follows mouse inside hero */
+  /* keycaps follow the mouse */
   if(!reduce && matchMedia('(hover:hover)').matches){
-    const hero=$('.hero'), c=$('#cur1'); let follow=false;
-    hero.addEventListener('mousemove',e=>{const r=c.parentElement.getBoundingClientRect();c.style.animation='none';c.style.left=(e.clientX-r.left+14)+'px';c.style.top=(e.clientY-r.top+14)+'px';});
-    hero.addEventListener('mouseleave',()=>{c.style.left='';c.style.top='';c.style.animation='';});
+    const hero=$('.hero');
     /* tilt keycaps toward mouse */
     const keys=$('.keys');
     hero.addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;keys.style.transform=`rotate(-8deg) rotateY(${x*14}deg) rotateX(${-y*14}deg)`;});
@@ -524,7 +570,7 @@ const MQ=['R','Stata','Python','Power BI','SurveyCTO','D3.js','ArcGIS','REDATAM'
   function onScroll(){
     const h=document.documentElement,y=h.scrollTop;
     $('#progress').style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';
-    const ids={'sobre-mi':'#sobre-mi',tableros:'#tableros',banco:'#tableros',dataton:'#tableros',territorios:'#tableros',mas:'#tableros',logros:'#logros',contacto:'#contacto'};
+    const ids={'sobre-mi':'#sobre-mi',tableros:'#tableros',datos:'#tableros',banco:'#tableros',dataton:'#tableros',territorios:'#tableros',mas:'#tableros',logros:'#logros',contacto:'#contacto'};
     let cur=null; Object.keys(ids).forEach(id=>{const s=document.getElementById(id); if(s&&s.getBoundingClientRect().top<200) cur=ids[id];});
     $$('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===cur));
   }

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alexandra Otero Flores · Portafolio 2026</title>
+<title>Alexandra Otero Flores · Portafolio</title>
 <meta name="description" content="Economista peruana y Especialista Estadística del Observatorio Nacional de la Violencia (MIMP). Tableros, plataformas web y análisis reproducibles para políticas públicas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aotero1703.github.io/">
-<meta property="og:title" content="Alexandra Otero Flores · Portafolio 2026">
+<meta property="og:title" content="Alexandra Otero Flores · Portafolio">
 <meta property="og:description" content="Economista. Convierto datos en evidencia para políticas públicas más efectivas y equitativas.">
 <meta property="og:image" content="https://aotero1703.github.io/assets/og-alexandra.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -70,21 +70,23 @@ nav .ao{font-family:Archivo;font-weight:900;color:#fff;background:var(--violet);
 /* hero */
 .hero{padding:110px 0 70px;position:relative}
 .hero-top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px}
-.hero .display{font-size:clamp(54px,12.5vw,176px);color:var(--ink)}
+.hero .display{font-size:clamp(54px,10vw,150px);color:var(--ink)}
 .hero .sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:26px}
 .hero .name{font-family:Archivo;font-weight:900;font-size:clamp(26px,3vw,38px);color:var(--plum);letter-spacing:-.02em}
 .hero .role{font-family:Archivo;font-weight:700;font-size:clamp(15px,1.5vw,19px);color:var(--ink)}
 
-/* keycaps */
-.keys{display:flex;gap:14px;perspective:600px;transform:rotate(-8deg)}
-.key{--top:#f8f8f6;--side:#c9c7c3;--txt:#1d1b20;width:80px;height:80px;border:0;border-radius:18px;background:var(--top);color:var(--txt);font-family:Archivo;font-weight:800;font-size:40px;cursor:pointer;position:relative;
-  box-shadow:0 10px 0 var(--side),0 18px 24px -6px rgba(0,0,0,.35),inset 0 -4px 8px rgba(0,0,0,.06),inset 0 3px 3px rgba(255,255,255,.9);
-  transition:transform .12s,box-shadow .12s;animation:float 6s ease-in-out infinite}
-.key:nth-child(2){--top:#2b282e;--side:#0f0d10;--txt:#fff;margin-top:-40px;animation-delay:-1.5s;box-shadow:0 10px 0 var(--side),0 18px 24px -6px rgba(0,0,0,.45),inset 0 3px 3px rgba(255,255,255,.15)}
-.key:nth-child(3){margin-top:10px;animation-delay:-3s}
-.key:nth-child(4){--top:#7a4ab5;--side:#45246e;--txt:#fff;margin-top:-26px;animation-delay:-4.5s;box-shadow:0 10px 0 var(--side),0 18px 24px -6px rgba(0,0,0,.45),inset 0 3px 3px rgba(255,255,255,.25)}
-.key:active,.key.down{transform:translateY(8px)!important;box-shadow:0 2px 0 var(--side),0 6px 10px -4px rgba(0,0,0,.35)!important}
-@keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
+/* code window */
+.code{width:min(460px,100%);background:#1b1720;border-radius:14px;box-shadow:0 30px 60px -28px rgba(0,0,0,.55);overflow:hidden;transform:rotate(2deg);transition:transform .4s;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code:hover{transform:rotate(0) translateY(-4px)}
+.code .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#25202b}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.code .bar i:nth-child(2){background:#febc2e}.code .bar i:nth-child(3){background:#28c840}
+.code .tabs2{display:flex;gap:4px;margin-left:12px}
+.code .tabs2 button{border:0;background:none;color:#9a93a3;font:600 12px Inter;padding:5px 11px;border-radius:7px;cursor:pointer;transition:.2s}
+.code .tabs2 button.on{background:#3a3342;color:#fff}
+.code pre{margin:0;padding:18px 20px 22px;color:#e9e4f0;font-size:13.5px;line-height:1.65;min-height:190px;white-space:pre-wrap;word-break:break-word}
+.code .c{color:#7d7588;font-style:italic}.code .s{color:#f3c969}.code .n{color:#ff8fb1}.code .k{color:#b58ae6;font-weight:600}.code .f{color:#7fd6c8}
+.code .caret{display:inline-block;width:8px;height:1.1em;background:#b58ae6;vertical-align:-.2em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
 
 /* about */
@@ -265,7 +267,7 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
 
 @media (max-width:960px){
   .hero-top{grid-template-columns:1fr}
-  .keys{transform:rotate(-6deg) scale(.8);transform-origin:left;margin-top:10px}
+  .code{transform:none;margin-top:6px}
   .about-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
@@ -281,7 +283,7 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
   .mframe{aspect-ratio:3/4}
 }
 @media (max-width:560px){
-  .key{width:64px;height:64px;font-size:28px;border-radius:13px}
+  .code pre{font-size:12px;min-height:170px}
   .dgrid{grid-template-columns:1fr}
   .jobs{grid-template-columns:1fr}
   .badge-now{display:none}
@@ -311,8 +313,9 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
       <div style="position:relative">
         <h1 class="display"><span class="sel reveal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span data-es="Portafolio" data-en="Portfolio">Portafolio</span></span></h1>
       </div>
-      <div class="keys" aria-label="2026">
-        <button class="key">2</button><button class="key">0</button><button class="key">2</button><button class="key">6</button>
+      <div class="code" aria-label="R, Stata, Python">
+        <div class="bar"><i></i><i></i><i></i><div class="tabs2" id="ctabs"><button data-i="0" class="on">R</button><button data-i="1">Stata</button><button data-i="2">Python</button></div></div>
+        <pre id="cpre"></pre>
       </div>
     </div>
     <div class="sub">
@@ -550,17 +553,50 @@ const SKILLS=[
   $('#mclose').onclick=closeM; modal.onclick=e=>{if(e.target===modal)closeM();};
   addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
 
-  /* keycaps: press + type */
-  $$('.key').forEach(k=>{k.onclick=()=>{k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);};});
-  addEventListener('keydown',e=>{if(['2','0','6'].includes(e.key)){const ks=$$('.key').filter(k=>k.textContent===e.key);ks.forEach(k=>{k.classList.add('down');setTimeout(()=>k.classList.remove('down'),160);});}});
-
-  /* keycaps follow the mouse */
-  if(!reduce && matchMedia('(hover:hover)').matches){
-    const hero=$('.hero');
-    /* tilt keycaps toward mouse */
-    const keys=$('.keys');
-    hero.addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;keys.style.transform=`rotate(-8deg) rotateY(${x*14}deg) rotateX(${-y*14}deg)`;});
+  /* code window: types R, Stata and Python snippets in turn */
+  const SNIP=[
+`# Tasa de casos por 100 000 habitantes
+library(dplyr)
+cem |>
+  group_by(provincia) |>
+  summarise(tasa = sum(casos) / sum(pob) * 1e5) |>
+  arrange(desc(tasa))`,
+`* Prevalencia con diseño muestral (ENARES)
+use "enares_2024.dta", clear
+svyset conglomerado [pw = factor], strata(estrato)
+svy: proportion tolerancia, over(sexo)`,
+`# Casos atendidos por región
+import pandas as pd
+df = pd.read_excel("cem.xlsx")
+(df.groupby("region")["casos"]
+   .sum()
+   .sort_values(ascending=False))`];
+  const KW=[/\b(library|group_by|summarise|arrange|desc|sum)\b/g,/\b(use|clear|svyset|svy|proportion|over|strata|pw)\b/g,/\b(import|as|groupby|read_excel|sort_values|False)\b/g];
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function hl(t,li){
+    return t.split('\n').map(line=>{
+      const cix=li===1?(line.trim().startsWith('*')?line.indexOf('*'):-1):line.indexOf('#');
+      const code=cix>=0?line.slice(0,cix):line, com=cix>=0?line.slice(cix):'';
+      const parts=esc(code).split(/("[^"]*"?)/);
+      const out=parts.map((p,j)=>j%2?'<span class="s">'+p+'</span>':p.replace(KW[li],'<span class="k">$1</span>').replace(/\b(\d+(?:e\d+)?)\b/g,'<span class="n">$1</span>').replace(/\|&gt;/g,'<span class="f">|&gt;</span>')).join('');
+      return out+(com?'<span class="c">'+esc(com)+'</span>':'');
+    }).join('\n');
   }
+  let ci=0, cpos=0, ctimer=null;
+  function showCode(i,instant){
+    ci=i; cpos=instant?SNIP[i].length:0; clearTimeout(ctimer);
+    $$('#ctabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+    step();
+  }
+  function step(){
+    const t=SNIP[ci];
+    if(reduce){ $('#cpre').innerHTML=hl(t,ci); return; }
+    $('#cpre').innerHTML=hl(t.slice(0,cpos),ci)+'<span class="caret"></span>';
+    if(cpos<t.length){ cpos+=1; ctimer=setTimeout(step, t[cpos-1]==='\n'?140:22); }
+    else ctimer=setTimeout(()=>showCode((ci+1)%SNIP.length),3500);
+  }
+  $$('#ctabs button').forEach(b=>b.onclick=()=>showCode(+b.dataset.i,true));
+  showCode(0, reduce);
 
   /* copy email */
   $('#copymail').onclick=()=>{const m='oterof.alexandra@pucp.edu.pe',t=$('#toast');const done=()=>{t.textContent=T('Correo copiado ✓','Email copied ✓');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);};

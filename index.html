@@ -68,7 +68,7 @@ nav .ao{font-family:Archivo;font-weight:900;color:#fff;background:var(--violet);
 .lang button.on{color:#fff;background:#3a3440}
 
 /* hero */
-.hero{padding:110px 0 40px;position:relative}
+.hero{padding:110px 0 70px;position:relative}
 .hero-top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px}
 .hero .display{font-size:clamp(54px,12.5vw,176px);color:var(--ink)}
 .hero .sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:26px}
@@ -88,15 +88,9 @@ nav .ao{font-family:Archivo;font-weight:900;color:#fff;background:var(--violet);
 .key:active,.key.down{transform:translateY(8px)!important;box-shadow:0 2px 0 var(--side),0 6px 10px -4px rgba(0,0,0,.35)!important}
 @keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
 
-/* marquee */
-.marquee{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.2deg);margin:30px -20px 0;position:relative;z-index:2}
-.marquee .track{display:inline-block;animation:mq 38s linear infinite}
-.marquee span{font-family:Anton;font-size:28px;text-transform:uppercase;margin:0 22px;letter-spacing:.02em}
-.marquee span.dot{color:#b58ae6}
-@keyframes mq{to{transform:translateX(-50%)}}
 
 /* about */
-.about{padding:110px 0 80px;background:var(--paper2);margin-top:-14px;position:relative}
+.about{padding:110px 0 80px;background:var(--paper2);position:relative;border-top:2px solid var(--ink)}
 .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
 .about h2{font-size:clamp(52px,8.5vw,120px)}
 .about .lead{font-size:18px;color:var(--muted);max-width:520px;margin-top:22px}
@@ -299,7 +293,6 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px;color:var(--muted)}
       <span class="role" data-es="Economista · Especialista Estadística · Datos para políticas públicas" data-en="Economist · Statistical Specialist · Data for public policy">Economista · Especialista Estadística · Datos para políticas públicas</span>
     </div>
   </div>
-  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 </header>
 
 <section class="about" id="sobre-mi">
@@ -450,9 +443,6 @@ const MQ=['R','Stata','Python','Power BI','SurveyCTO','D3.js','ArcGIS','REDATAM'
   const watch=()=>$$('.reveal:not(.in)').forEach(el=>io.observe(el));
   function count(b){const n=+b.dataset.count; if(reduce){b.textContent=n;return;} let t0; const st=t=>{t0=t0||t;const p=Math.min((t-t0)/1300,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);}
 
-  /* marquee */
-  const mqHtml=MQ.map(x=>`<span>${x}</span><span class="dot">✦</span>`).join('');
-  $('#mq').innerHTML=mqHtml+mqHtml;
 
   /* cases */
   let dsel='all';
